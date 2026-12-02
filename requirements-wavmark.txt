@@ -1,0 +1,7 @@
+# WavMark (python -m scripts.run_benchmark --method wavmark, and the demo).
+# For an NVIDIA GPU install the CUDA build of torch first, see requirements-audioseal.txt.
+torch>=2.1
+wavmark==0.0.3
+numpy
+scipy
+soundfile

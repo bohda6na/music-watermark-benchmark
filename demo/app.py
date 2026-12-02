@@ -59,10 +59,11 @@ def play(x: np.ndarray) -> tuple[int, np.ndarray]:
 
 
 def on_upload(path: str | None):
+    # a new track clears the old watermarked/attacked signal, so Detect cannot check the previous one
     if path is None:
-        return None, ""
+        return None, None, None, ""
     x = load_audio(path)[: MAX_SECONDS * SR]
-    return x, f"Loaded {len(x) / SR:.1f} s, mono {SR} Hz."
+    return x, None, None, f"Loaded {len(x) / SR:.1f} s, mono {SR} Hz."
 
 
 def on_embed(method: str, message: str, x: np.ndarray | None):
@@ -129,7 +130,7 @@ with gr.Blocks(title="Music Watermark Benchmark") as demo:
     with gr.Tab("5. Results"):
         gr.Markdown("Benchmark results (method x attack x genre) will be shown here.")
 
-    upload.change(on_upload, upload, [x_state, upload_info])
+    upload.change(on_upload, upload, [x_state, y_state, z_state, upload_info])
     embed_btn.click(
         on_embed, [method, message, x_state], [y_state, z_state, wm_audio, embed_info, attack]
     )
@@ -138,4 +139,4 @@ with gr.Blocks(title="Music Watermark Benchmark") as demo:
 
 
 if __name__ == "__main__":
-    demo.launch(theme=THEME, css=CSS, js=FORCE_LIGHT)
+    demo.launch(theme=THEME, css=CSS, js=FORCE_LIGHT, show_error=True)
