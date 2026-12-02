@@ -29,13 +29,13 @@ jobs:
           cache: "pip" # caches downloaded wheels between runs, saves ~20-30s per run
 
       - name: Install dependencies
-        run: pip install -r requirements-dev.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt
 
       - name: flake8
-        run: flake8 scripts/
-
+        run: flake8 attacks/ methods/ scripts/ tests/
       - name: black --check
-        run: black --check scripts/
-
+        run: black --check attacks/ methods/ scripts/ tests/
       - name: isort --check
-        run: isort --check scripts/
+        run: isort --check attacks/ methods/ scripts/ tests/
+      - name: pytest
+        run: pytest

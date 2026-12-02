@@ -11,19 +11,31 @@ is tested with the same attacks and the same parameters.
 
 from __future__ import annotations
 
+from attacks.combined import combined_attacks
 from attacks.compression import compression_attacks
 from attacks.noise_filtering import noise_filtering_attacks
-from attacks.time_dynamics import time_dynamics_attacks
+from attacks.time_dynamics import pitch_fine_attacks, time_dynamics_attacks
 
 
-def all_attacks(include_neural: bool = False) -> list[tuple[str, str, callable]]:
+def all_attacks(
+    include_neural: bool = False,
+    pitch_fine: bool = False,
+    combined: bool = False,
+) -> list[tuple[str, str, callable]]:
     """No-attack baseline + compression + time/dynamics + noise/filtering.
 
     include_neural: also add the EnCodec attack (needs `pip install encodec`).
+    pitch_fine:     also add small pitch steps (+-0.1, 0.25, 0.5 semitones).
+    combined:       also add chains of attacks (attack name "combo").
     """
-    return (
+    out = (
         [("none", "-", lambda x: x)]
         + compression_attacks(include_neural=include_neural)
         + time_dynamics_attacks()
         + noise_filtering_attacks()
     )
+    if pitch_fine:
+        out += pitch_fine_attacks()
+    if combined:
+        out += combined_attacks()
+    return out

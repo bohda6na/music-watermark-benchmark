@@ -1,14 +1,15 @@
 """Time and dynamics attacks: speed change, time stretch, pitch shift, gain, crop.
 
 Every attack takes a mono float32 signal at 44.1 kHz and returns a mono float32 signal.
-Unlike the compression attacks, speed, time stretch and crop CHANGE the length of the
-signal (that is the point of the attack), so detectors must accept any length.
+Speed, time stretch and crop CHANGE the length of the signal (that is the point of the
+attack), so detectors must accept any length.
 
-    from attacks.time_dynamics import time_dynamics_attacks
+    from attacks.time_dynamics import time_dynamics_attacks, pitch_fine_attacks
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from fractions import Fraction
 
 import numpy as np
@@ -19,8 +20,13 @@ from scripts.common import SR
 SPEED_FACTORS = (0.9, 0.95, 1.05, 1.1)
 STRETCH_RATES = (0.9, 0.95, 1.05, 1.1)
 PITCH_SEMITONES = (-2, -1, 1, 2)
+# Small steps (semitones). +-1 and +-2 are already in PITCH_SEMITONES, so they are not
+# repeated here (a repeat would create duplicate (attack, params) rows in the CSV).
+PITCH_FINE = (-0.5, -0.25, -0.1, 0.1, 0.25, 0.5)
 GAIN_DB = (-6, 6)
 CROP_KEEP = (0.5,)
+
+Attack = tuple[str, str, Callable[[np.ndarray], np.ndarray]]
 
 
 def speed(x: np.ndarray, factor: float) -> np.ndarray:
@@ -54,17 +60,27 @@ def crop(x: np.ndarray, keep: float) -> np.ndarray:
     return x[: int(len(x) * keep)]
 
 
-def time_dynamics_attacks() -> list[tuple[str, str, callable]]:
+def pitch_label(n: float) -> str:
+    """-2 -> '-2st', 1 -> '+1st', 0.25 -> '+0.25st'."""
+    return f"{n:+g}st"
+
+
+def time_dynamics_attacks() -> list[Attack]:
     """List of (attack, params, fn) with fn(x) -> attacked x."""
-    out = []
+    out: list[Attack] = []
     for p in SPEED_FACTORS:
         out.append(("speed", f"{p:g}x", lambda x, p=p: speed(x, p)))
     for r in STRETCH_RATES:
         out.append(("time_stretch", f"{r:g}x", lambda x, r=r: time_stretch(x, r)))
     for n in PITCH_SEMITONES:
-        out.append(("pitch", f"{n:+d}st", lambda x, n=n: pitch_shift(x, n)))
+        out.append(("pitch", pitch_label(n), lambda x, n=n: pitch_shift(x, n)))
     for d in GAIN_DB:
         out.append(("gain", f"{d:+d}dB", lambda x, d=d: gain(x, d)))
     for k in CROP_KEEP:
         out.append(("crop", f"keep{int(k * 100)}%", lambda x, k=k: crop(x, k)))
     return out
+
+
+def pitch_fine_attacks() -> list[Attack]:
+    """Small pitch steps, to find the threshold where a method stops working."""
+    return [("pitch", pitch_label(n), lambda x, n=n: pitch_shift(x, n)) for n in PITCH_FINE]
