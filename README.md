@@ -247,6 +247,13 @@ python -m scripts.compare_methods
 python scripts/summarize_results.py results/results_audiowmark.csv    # checks of one file; or: make reproduce
 ```
 
+4. Interactive demo (Upload, Embed, Attack, Detect, Results) on any track, with the same wrappers and attacks as the benchmark:
+
+```bash
+pip install -r requirements-demo.txt
+python -m demo.app    # http://127.0.0.1:7860
+```
+
 AudioSeal details: [`docs/audioseal.md`](docs/audioseal.md). It runs on an NVIDIA GPU automatically if the CUDA build of torch is installed (see `requirements-audioseal.txt`): about 6 s per track on an RTX 4060 Laptop, about 36 s on CPU.
 
 ## Repository structure
@@ -256,6 +263,7 @@ AudioSeal details: [`docs/audioseal.md`](docs/audioseal.md). It runs on an NVIDI
 ├── attacks/       # attacks (compression, time_dynamics, noise_filtering); all_attacks() in __init__.py
 ├── methods/       # watermarking method wrappers (audiowmark, AudioSeal, WavMark)
 ├── scripts/       # run_benchmark.py (all methods), compare_methods.py, summarize_results.py, common.py
+├── demo/        # app.py: Gradio demo (python -m demo.app)
 ├── notebooks/     # 01_audiowmark_baseline.ipynb: data preparation and pilot experiments
 ├── data/          # selected_80.csv and data card (audio is not committed)
 ├── results/       # CSV files with results and their description
