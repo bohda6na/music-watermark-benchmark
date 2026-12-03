@@ -1,0 +1,51 @@
+test,track_id,read
+none,2,1
+none,141,1
+none,193,1
+none,203,1
+none,255,1
+none,459,1
+none,667,1
+none,695,1
+none,707,1
+none,821,1
+speed 1.0x,2,1
+speed 1.0x,141,1
+speed 1.0x,193,1
+speed 1.0x,203,1
+speed 1.0x,255,1
+speed 1.0x,459,1
+speed 1.0x,667,1
+speed 1.0x,695,1
+speed 1.0x,707,1
+speed 1.0x,821,1
+stretch 1.0x,2,1
+stretch 1.0x,141,1
+stretch 1.0x,193,1
+stretch 1.0x,203,1
+stretch 1.0x,255,1
+stretch 1.0x,459,1
+stretch 1.0x,667,1
+stretch 1.0x,695,1
+stretch 1.0x,707,1
+stretch 1.0x,821,1
+pitch 0,2,1
+pitch 0,141,1
+pitch 0,193,1
+pitch 0,203,1
+pitch 0,255,1
+pitch 0,459,1
+pitch 0,667,1
+pitch 0,695,1
+pitch 0,707,1
+pitch 0,821,1
+gain 0 dB,2,1
+gain 0 dB,141,1
+gain 0 dB,193,1
+gain 0 dB,203,1
+gain 0 dB,255,1
+gain 0 dB,459,1
+gain 0 dB,667,1
+gain 0 dB,695,1
+gain 0 dB,707,1
+gain 0 dB,821,1

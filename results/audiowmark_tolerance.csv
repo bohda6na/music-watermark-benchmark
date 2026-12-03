@@ -1,0 +1,22 @@
+attack,value,detect_speed,plain
+pitch (semitones),-0.5,0.0,0.0
+pitch (semitones),-0.25,0.0,0.0
+pitch (semitones),-0.1,1.0,0.7
+pitch (semitones),0.0,1.0,1.0
+pitch (semitones),0.1,0.4,0.4
+pitch (semitones),0.25,0.0,0.0
+pitch (semitones),0.5,0.0,0.0
+speed,0.97,1.0,0.0
+speed,0.98,1.0,0.0
+speed,0.99,1.0,0.0
+speed,1.0,1.0,1.0
+speed,1.01,1.0,0.0
+speed,1.02,1.0,0.0
+speed,1.03,1.0,0.0
+time_stretch,0.97,0.0,0.0
+time_stretch,0.98,0.0,0.0
+time_stretch,0.99,0.0,0.0
+time_stretch,1.0,1.0,1.0
+time_stretch,1.01,0.0,0.0
+time_stretch,1.02,0.0,0.0
+time_stretch,1.03,0.0,0.0

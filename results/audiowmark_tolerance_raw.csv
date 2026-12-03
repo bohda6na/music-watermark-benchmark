@@ -1,0 +1,316 @@
+attack,value,variant,track_id,read
+speed,0.97,plain,2,0
+speed,0.97,plain,141,0
+speed,0.97,plain,193,0
+speed,0.97,plain,203,0
+speed,0.97,plain,255,0
+speed,0.97,plain,459,0
+speed,0.97,plain,667,0
+speed,0.97,plain,695,0
+speed,0.97,plain,707,0
+speed,0.97,plain,821,0
+speed,0.97,detect_speed,2,1
+speed,0.97,detect_speed,141,1
+speed,0.97,detect_speed,193,1
+speed,0.97,detect_speed,203,1
+speed,0.97,detect_speed,255,1
+speed,0.98,plain,2,0
+speed,0.98,plain,141,0
+speed,0.98,plain,193,0
+speed,0.98,plain,203,0
+speed,0.98,plain,255,0
+speed,0.98,plain,459,0
+speed,0.98,plain,667,0
+speed,0.98,plain,695,0
+speed,0.98,plain,707,0
+speed,0.98,plain,821,0
+speed,0.98,detect_speed,2,1
+speed,0.98,detect_speed,141,1
+speed,0.98,detect_speed,193,1
+speed,0.98,detect_speed,203,1
+speed,0.98,detect_speed,255,1
+speed,0.99,plain,2,0
+speed,0.99,plain,141,0
+speed,0.99,plain,193,0
+speed,0.99,plain,203,0
+speed,0.99,plain,255,0
+speed,0.99,plain,459,0
+speed,0.99,plain,667,0
+speed,0.99,plain,695,0
+speed,0.99,plain,707,0
+speed,0.99,plain,821,0
+speed,0.99,detect_speed,2,1
+speed,0.99,detect_speed,141,1
+speed,0.99,detect_speed,193,1
+speed,0.99,detect_speed,203,1
+speed,0.99,detect_speed,255,1
+speed,1.0,plain,2,1
+speed,1.0,plain,141,1
+speed,1.0,plain,193,1
+speed,1.0,plain,203,1
+speed,1.0,plain,255,1
+speed,1.0,plain,459,1
+speed,1.0,plain,667,1
+speed,1.0,plain,695,1
+speed,1.0,plain,707,1
+speed,1.0,plain,821,1
+speed,1.0,detect_speed,2,1
+speed,1.0,detect_speed,141,1
+speed,1.0,detect_speed,193,1
+speed,1.0,detect_speed,203,1
+speed,1.0,detect_speed,255,1
+speed,1.01,plain,2,0
+speed,1.01,plain,141,0
+speed,1.01,plain,193,0
+speed,1.01,plain,203,0
+speed,1.01,plain,255,0
+speed,1.01,plain,459,0
+speed,1.01,plain,667,0
+speed,1.01,plain,695,0
+speed,1.01,plain,707,0
+speed,1.01,plain,821,0
+speed,1.01,detect_speed,2,1
+speed,1.01,detect_speed,141,1
+speed,1.01,detect_speed,193,1
+speed,1.01,detect_speed,203,1
+speed,1.01,detect_speed,255,1
+speed,1.02,plain,2,0
+speed,1.02,plain,141,0
+speed,1.02,plain,193,0
+speed,1.02,plain,203,0
+speed,1.02,plain,255,0
+speed,1.02,plain,459,0
+speed,1.02,plain,667,0
+speed,1.02,plain,695,0
+speed,1.02,plain,707,0
+speed,1.02,plain,821,0
+speed,1.02,detect_speed,2,1
+speed,1.02,detect_speed,141,1
+speed,1.02,detect_speed,193,1
+speed,1.02,detect_speed,203,1
+speed,1.02,detect_speed,255,1
+speed,1.03,plain,2,0
+speed,1.03,plain,141,0
+speed,1.03,plain,193,0
+speed,1.03,plain,203,0
+speed,1.03,plain,255,0
+speed,1.03,plain,459,0
+speed,1.03,plain,667,0
+speed,1.03,plain,695,0
+speed,1.03,plain,707,0
+speed,1.03,plain,821,0
+speed,1.03,detect_speed,2,1
+speed,1.03,detect_speed,141,1
+speed,1.03,detect_speed,193,1
+speed,1.03,detect_speed,203,1
+speed,1.03,detect_speed,255,1
+time_stretch,0.97,plain,2,0
+time_stretch,0.97,plain,141,0
+time_stretch,0.97,plain,193,0
+time_stretch,0.97,plain,203,0
+time_stretch,0.97,plain,255,0
+time_stretch,0.97,plain,459,0
+time_stretch,0.97,plain,667,0
+time_stretch,0.97,plain,695,0
+time_stretch,0.97,plain,707,0
+time_stretch,0.97,plain,821,0
+time_stretch,0.97,detect_speed,2,0
+time_stretch,0.97,detect_speed,141,0
+time_stretch,0.97,detect_speed,193,0
+time_stretch,0.97,detect_speed,203,0
+time_stretch,0.97,detect_speed,255,0
+time_stretch,0.98,plain,2,0
+time_stretch,0.98,plain,141,0
+time_stretch,0.98,plain,193,0
+time_stretch,0.98,plain,203,0
+time_stretch,0.98,plain,255,0
+time_stretch,0.98,plain,459,0
+time_stretch,0.98,plain,667,0
+time_stretch,0.98,plain,695,0
+time_stretch,0.98,plain,707,0
+time_stretch,0.98,plain,821,0
+time_stretch,0.98,detect_speed,2,0
+time_stretch,0.98,detect_speed,141,0
+time_stretch,0.98,detect_speed,193,0
+time_stretch,0.98,detect_speed,203,0
+time_stretch,0.98,detect_speed,255,0
+time_stretch,0.99,plain,2,0
+time_stretch,0.99,plain,141,0
+time_stretch,0.99,plain,193,0
+time_stretch,0.99,plain,203,0
+time_stretch,0.99,plain,255,0
+time_stretch,0.99,plain,459,0
+time_stretch,0.99,plain,667,0
+time_stretch,0.99,plain,695,0
+time_stretch,0.99,plain,707,0
+time_stretch,0.99,plain,821,0
+time_stretch,0.99,detect_speed,2,0
+time_stretch,0.99,detect_speed,141,0
+time_stretch,0.99,detect_speed,193,0
+time_stretch,0.99,detect_speed,203,0
+time_stretch,0.99,detect_speed,255,0
+time_stretch,1.0,plain,2,1
+time_stretch,1.0,plain,141,1
+time_stretch,1.0,plain,193,1
+time_stretch,1.0,plain,203,1
+time_stretch,1.0,plain,255,1
+time_stretch,1.0,plain,459,1
+time_stretch,1.0,plain,667,1
+time_stretch,1.0,plain,695,1
+time_stretch,1.0,plain,707,1
+time_stretch,1.0,plain,821,1
+time_stretch,1.0,detect_speed,2,1
+time_stretch,1.0,detect_speed,141,1
+time_stretch,1.0,detect_speed,193,1
+time_stretch,1.0,detect_speed,203,1
+time_stretch,1.0,detect_speed,255,1
+time_stretch,1.01,plain,2,0
+time_stretch,1.01,plain,141,0
+time_stretch,1.01,plain,193,0
+time_stretch,1.01,plain,203,0
+time_stretch,1.01,plain,255,0
+time_stretch,1.01,plain,459,0
+time_stretch,1.01,plain,667,0
+time_stretch,1.01,plain,695,0
+time_stretch,1.01,plain,707,0
+time_stretch,1.01,plain,821,0
+time_stretch,1.01,detect_speed,2,0
+time_stretch,1.01,detect_speed,141,0
+time_stretch,1.01,detect_speed,193,0
+time_stretch,1.01,detect_speed,203,0
+time_stretch,1.01,detect_speed,255,0
+time_stretch,1.02,plain,2,0
+time_stretch,1.02,plain,141,0
+time_stretch,1.02,plain,193,0
+time_stretch,1.02,plain,203,0
+time_stretch,1.02,plain,255,0
+time_stretch,1.02,plain,459,0
+time_stretch,1.02,plain,667,0
+time_stretch,1.02,plain,695,0
+time_stretch,1.02,plain,707,0
+time_stretch,1.02,plain,821,0
+time_stretch,1.02,detect_speed,2,0
+time_stretch,1.02,detect_speed,141,0
+time_stretch,1.02,detect_speed,193,0
+time_stretch,1.02,detect_speed,203,0
+time_stretch,1.02,detect_speed,255,0
+time_stretch,1.03,plain,2,0
+time_stretch,1.03,plain,141,0
+time_stretch,1.03,plain,193,0
+time_stretch,1.03,plain,203,0
+time_stretch,1.03,plain,255,0
+time_stretch,1.03,plain,459,0
+time_stretch,1.03,plain,667,0
+time_stretch,1.03,plain,695,0
+time_stretch,1.03,plain,707,0
+time_stretch,1.03,plain,821,0
+time_stretch,1.03,detect_speed,2,0
+time_stretch,1.03,detect_speed,141,0
+time_stretch,1.03,detect_speed,193,0
+time_stretch,1.03,detect_speed,203,0
+time_stretch,1.03,detect_speed,255,0
+pitch (semitones),-0.5,plain,2,0
+pitch (semitones),-0.5,plain,141,0
+pitch (semitones),-0.5,plain,193,0
+pitch (semitones),-0.5,plain,203,0
+pitch (semitones),-0.5,plain,255,0
+pitch (semitones),-0.5,plain,459,0
+pitch (semitones),-0.5,plain,667,0
+pitch (semitones),-0.5,plain,695,0
+pitch (semitones),-0.5,plain,707,0
+pitch (semitones),-0.5,plain,821,0
+pitch (semitones),-0.5,detect_speed,2,0
+pitch (semitones),-0.5,detect_speed,141,0
+pitch (semitones),-0.5,detect_speed,193,0
+pitch (semitones),-0.5,detect_speed,203,0
+pitch (semitones),-0.5,detect_speed,255,0
+pitch (semitones),-0.25,plain,2,0
+pitch (semitones),-0.25,plain,141,0
+pitch (semitones),-0.25,plain,193,0
+pitch (semitones),-0.25,plain,203,0
+pitch (semitones),-0.25,plain,255,0
+pitch (semitones),-0.25,plain,459,0
+pitch (semitones),-0.25,plain,667,0
+pitch (semitones),-0.25,plain,695,0
+pitch (semitones),-0.25,plain,707,0
+pitch (semitones),-0.25,plain,821,0
+pitch (semitones),-0.25,detect_speed,2,0
+pitch (semitones),-0.25,detect_speed,141,0
+pitch (semitones),-0.25,detect_speed,193,0
+pitch (semitones),-0.25,detect_speed,203,0
+pitch (semitones),-0.25,detect_speed,255,0
+pitch (semitones),-0.1,plain,2,1
+pitch (semitones),-0.1,plain,141,1
+pitch (semitones),-0.1,plain,193,1
+pitch (semitones),-0.1,plain,203,1
+pitch (semitones),-0.1,plain,255,1
+pitch (semitones),-0.1,plain,459,0
+pitch (semitones),-0.1,plain,667,1
+pitch (semitones),-0.1,plain,695,0
+pitch (semitones),-0.1,plain,707,0
+pitch (semitones),-0.1,plain,821,1
+pitch (semitones),-0.1,detect_speed,2,1
+pitch (semitones),-0.1,detect_speed,141,1
+pitch (semitones),-0.1,detect_speed,193,1
+pitch (semitones),-0.1,detect_speed,203,1
+pitch (semitones),-0.1,detect_speed,255,1
+pitch (semitones),0.0,plain,2,1
+pitch (semitones),0.0,plain,141,1
+pitch (semitones),0.0,plain,193,1
+pitch (semitones),0.0,plain,203,1
+pitch (semitones),0.0,plain,255,1
+pitch (semitones),0.0,plain,459,1
+pitch (semitones),0.0,plain,667,1
+pitch (semitones),0.0,plain,695,1
+pitch (semitones),0.0,plain,707,1
+pitch (semitones),0.0,plain,821,1
+pitch (semitones),0.0,detect_speed,2,1
+pitch (semitones),0.0,detect_speed,141,1
+pitch (semitones),0.0,detect_speed,193,1
+pitch (semitones),0.0,detect_speed,203,1
+pitch (semitones),0.0,detect_speed,255,1
+pitch (semitones),0.1,plain,2,0
+pitch (semitones),0.1,plain,141,1
+pitch (semitones),0.1,plain,193,1
+pitch (semitones),0.1,plain,203,0
+pitch (semitones),0.1,plain,255,0
+pitch (semitones),0.1,plain,459,0
+pitch (semitones),0.1,plain,667,1
+pitch (semitones),0.1,plain,695,0
+pitch (semitones),0.1,plain,707,0
+pitch (semitones),0.1,plain,821,1
+pitch (semitones),0.1,detect_speed,2,0
+pitch (semitones),0.1,detect_speed,141,1
+pitch (semitones),0.1,detect_speed,193,1
+pitch (semitones),0.1,detect_speed,203,0
+pitch (semitones),0.1,detect_speed,255,0
+pitch (semitones),0.25,plain,2,0
+pitch (semitones),0.25,plain,141,0
+pitch (semitones),0.25,plain,193,0
+pitch (semitones),0.25,plain,203,0
+pitch (semitones),0.25,plain,255,0
+pitch (semitones),0.25,plain,459,0
+pitch (semitones),0.25,plain,667,0
+pitch (semitones),0.25,plain,695,0
+pitch (semitones),0.25,plain,707,0
+pitch (semitones),0.25,plain,821,0
+pitch (semitones),0.25,detect_speed,2,0
+pitch (semitones),0.25,detect_speed,141,0
+pitch (semitones),0.25,detect_speed,193,0
+pitch (semitones),0.25,detect_speed,203,0
+pitch (semitones),0.25,detect_speed,255,0
+pitch (semitones),0.5,plain,2,0
+pitch (semitones),0.5,plain,141,0
+pitch (semitones),0.5,plain,193,0
+pitch (semitones),0.5,plain,203,0
+pitch (semitones),0.5,plain,255,0
+pitch (semitones),0.5,plain,459,0
+pitch (semitones),0.5,plain,667,0
+pitch (semitones),0.5,plain,695,0
+pitch (semitones),0.5,plain,707,0
+pitch (semitones),0.5,plain,821,0
+pitch (semitones),0.5,detect_speed,2,0
+pitch (semitones),0.5,detect_speed,141,0
+pitch (semitones),0.5,detect_speed,193,0
+pitch (semitones),0.5,detect_speed,203,0
+pitch (semitones),0.5,detect_speed,255,0

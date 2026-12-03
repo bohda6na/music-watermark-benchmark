@@ -74,7 +74,7 @@ the comparison must use equal conditions.
 - SNR measures how much the signal changed, not how audible the change is. We ran no
   listening tests.
 - The source files were already mp3, converted to WAV.
-- - EnCodec was run with one codec model (24 kHz) and the same resampling path for all methods; no other neural codec was tested
+- EnCodec was run with one codec model (24 kHz) and the same resampling path for all methods; no other neural codec was tested
 ---
 
 # Results: AudioSeal on FMA-small
