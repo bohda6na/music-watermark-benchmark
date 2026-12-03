@@ -1,0 +1,5 @@
+# Interactive demo (python -m demo.app). Install on top of the method you want to show,
+# e.g. requirements-audioseal.txt for AudioSeal, requirements-wavmark.txt for WavMark.
+gradio>=6  # theme/css/js are passed to launch(), which Gradio 5 does not accept
+matplotlib
+pandas

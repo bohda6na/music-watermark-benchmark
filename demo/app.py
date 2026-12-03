@@ -12,16 +12,23 @@ external program, WavMark: its package); a method that is not installed shows an
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 
 import gradio as gr
 import numpy as np
 
 from attacks import all_attacks
+from demo import benchmark_data as bd
+from demo import results_tab
 from scripts.common import MESSAGE, SR, bit_accuracy, is_detected, load_audio, snr_db
 from scripts.run_benchmark import METHODS, load_method
 
 MAX_SECONDS = 30  # FMA clips are 30 s; longer uploads are cut so embedding stays fast
-ATTACKS = {(a if p == "-" else f"{a} {p}"): fn for a, p, fn in all_attacks()}
+ATTACK_LIST = all_attacks()
+ATTACKS = {(a if p == "-" else f"{a} {p}"): fn for a, p, fn in ATTACK_LIST}
+ATTACK_KEYS = {(a if p == "-" else f"{a} {p}"): (a, p) for a, p, _ in ATTACK_LIST}
+MIN_SECONDS = 5  # very short tracks may not hold the whole message
+AUDIO_EXT = {".wav", ".mp3", ".flac", ".ogg", ".m4a"}
 
 BURGUNDY = gr.themes.Color(
     c50="#fbf3f3", c100="#f5e1e1", c200="#ebc2c2", c300="#db9595", c400="#c35f5f",
@@ -42,9 +49,20 @@ FORCE_LIGHT = """() => { const u = new URL(location.href);
 
 
 @lru_cache(maxsize=None)
-def get_method(name: str):
-    """Load each model once per session."""
-    return load_method(name)
+def _load(name: str, strength: float | None, detect_speed: bool):
+    return load_method(name, strength=strength, detect_speed=detect_speed)
+
+
+def get_method(name: str, strength=None, detect_speed: bool = False):
+    """Load each (method, strength, detect-speed) once per session.
+
+    strength: empty field = the method's default. --detect-speed is audiowmark only.
+    """
+    strength = None if strength in (None, "") else float(strength)
+    try:
+        return _load(name, strength, bool(detect_speed) and name == "audiowmark")
+    except Exception as e:  # not installed, option not supported, ...
+        raise gr.Error(f"Cannot load {name}: {e}") from e
 
 
 def parse_message(s: str) -> np.ndarray:
@@ -60,54 +78,91 @@ def play(x: np.ndarray) -> tuple[int, np.ndarray]:
 
 def on_upload(path: str | None):
     # a new track clears the old watermarked/attacked signal, so Detect cannot check the previous one
+    empty = (None, None, None, "none", None)
     if path is None:
-        return None, None, None, ""
-    x = load_audio(path)[: MAX_SECONDS * SR]
-    return x, None, None, f"Loaded {len(x) / SR:.1f} s, mono {SR} Hz."
+        return (*empty, "")
+    if Path(path).suffix.lower() not in AUDIO_EXT:
+        raise gr.Error(f"Unsupported file type. Use one of: {', '.join(sorted(AUDIO_EXT))}.")
+    try:
+        full = load_audio(path)
+    except Exception as e:
+        raise gr.Error(f"Cannot read this audio file: {e}") from e
+    x = full[: MAX_SECONDS * SR]
+    info = f"Loaded {len(x) / SR:.1f} s, mono {SR} Hz."
+    if len(full) > len(x):
+        info += f" The track is {len(full) / SR:.0f} s long, only the first {MAX_SECONDS} s are used."
+    if len(x) < MIN_SECONDS * SR:
+        info += f" **Warning:** under {MIN_SECONDS} s, the message may not fit and detection can fail."
+    return x, None, None, "none", None, info
 
 
-def on_embed(method: str, message: str, x: np.ndarray | None):
+def on_embed(method: str, strength, message: str, x: np.ndarray | None):
     if x is None:
         raise gr.Error("Upload a track first.")
-    y = get_method(method).embed(x, parse_message(message))
-    info = f"**{method}**: SNR original vs watermarked = **{snr_db(x, y):.1f} dB**"
+    y = get_method(method, strength).embed(x, parse_message(message))
+    snr = snr_db(x, y)
+    info = f"**{method}**: SNR original vs watermarked = **{snr:.1f} dB**"
     # the attacked signal starts as the watermarked one, so Detect works without an attack
-    return y, y, play(y), info, "none"
+    return y, y, play(y), info, "none", snr
 
 
 def on_attack(name: str, y: np.ndarray | None):
     if y is None:
         raise gr.Error("Embed a watermark first.")
     z = ATTACKS[name](y)
-    return z, play(z)
+    return z, play(z), name
 
 
-def on_detect(method: str, message: str, z: np.ndarray | None):
+def on_detect(
+    method, strength, detect_speed, message, z, attack_name, snr, history
+):
     if z is None:
         raise gr.Error("Embed a watermark first.")
-    prob, bits = get_method(method).detect(z)
-    lines = [f"**{method}**"]
+    m = get_method(method, strength, detect_speed)
+    prob, bits = m.detect(z)
+    lines = [f"**{m.label}**"]
+    row = {
+        "method": m.label,
+        "attack": attack_name or "none",
+        "SNR dB": None if snr is None else round(float(snr), 1),
+        "correct bits": 8,  # no message found counts as chance, as in the benchmark
+        "message read": "no",
+        "detector p": None if prob is None else round(float(prob), 2),
+    }
     if prob is not None:
         lines.append(f"- detector probability: **{prob:.2f}** (watermark found if > 0.5)")
     if bits is None:
         lines.append("- no message found")
     else:
         acc = bit_accuracy(bits, parse_message(message))
+        read = is_detected(acc)
+        row["correct bits"] = round(acc * 16)
+        row["message read"] = "yes" if read else "no"
         lines += [
             f"- decoded bits: `{''.join(map(str, bits))}`",
             f"- correct bits: **{round(acc * 16)} / 16**",
-            f"- message read (at least 14/16): **{'yes' if is_detected(acc) else 'no'}**",
+            f"- message read (at least 14/16): **{'yes' if read else 'no'}**",
         ]
-    return "\n".join(lines)
+    a, p = ATTACK_KEYS.get(attack_name or "none", ("none", "-"))
+    custom = strength not in (None, "") or bool(detect_speed)
+    lines += ["", bd.hint_markdown(method, a, p, custom_settings=custom)]
+    history = [*(history or []), row]
+    return "\n".join(lines), history, results_tab.history_df(history)
 
 
 with gr.Blocks(title="Music Watermark Benchmark") as demo:
     gr.Markdown("# Music Watermark Benchmark: demo")
     x_state, y_state, z_state = gr.State(), gr.State(), gr.State()  # original, watermarked, attacked
+    attack_state, snr_state = gr.State("none"), gr.State()  # attack applied to z, embedding SNR
+    history_state = gr.State([])  # detections of this session
 
     with gr.Row():
         method = gr.Dropdown(list(METHODS), value="audioseal", label="Method")
         message = gr.Textbox(MESSAGE, label="16-bit message", max_lines=1)
+        strength = gr.Number(
+            value=None, label="Embedding strength (empty = default)", precision=None
+        )
+        detect_speed = gr.Checkbox(False, label="audiowmark --detect-speed")
 
     with gr.Tab("1. Upload"):
         upload = gr.Audio(type="filepath", label=f"Track (first {MAX_SECONDS} s are used)")
@@ -128,14 +183,24 @@ with gr.Blocks(title="Music Watermark Benchmark") as demo:
         detect_info = gr.Markdown()
 
     with gr.Tab("5. Results"):
-        gr.Markdown("Benchmark results (method x attack x genre) will be shown here.")
+        history_table = results_tab.build()
 
-    upload.change(on_upload, upload, [x_state, y_state, z_state, upload_info])
-    embed_btn.click(
-        on_embed, [method, message, x_state], [y_state, z_state, wm_audio, embed_info, attack]
+    upload.change(
+        on_upload,
+        upload,
+        [x_state, y_state, z_state, attack_state, snr_state, upload_info],
     )
-    attack_btn.click(on_attack, [attack, y_state], [z_state, attacked_audio])
-    detect_btn.click(on_detect, [method, message, z_state], detect_info)
+    embed_btn.click(
+        on_embed,
+        [method, strength, message, x_state],
+        [y_state, z_state, wm_audio, embed_info, attack, snr_state],
+    ).then(lambda: "none", None, attack_state)
+    attack_btn.click(on_attack, [attack, y_state], [z_state, attacked_audio, attack_state])
+    detect_btn.click(
+        on_detect,
+        [method, strength, detect_speed, message, z_state, attack_state, snr_state, history_state],
+        [detect_info, history_state, history_table],
+    )
 
 
 if __name__ == "__main__":
