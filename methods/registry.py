@@ -5,10 +5,8 @@
     xw = m.embed(x, message)
     prob, bits = m.detect(xw)
 
-`strength` is the embedding strength of the method. Each wrapper decides what it means:
-audiowmark: `--strength` (default 10); AudioSeal and WavMark wrappers must accept a
-`strength` argument (the benchmark fails loudly if they do not, so nobody compares
-methods at different strengths by accident).
+`strength` currently maps to audiowmark's --strength option. AudioSeal and WavMark
+are loaded with their own defaults until their wrappers implement a strength argument.
 """
 
 from __future__ import annotations
@@ -40,15 +38,17 @@ def strength_suffix(strength: float | None) -> str:
 
 
 def _build(cls, strength: float | None, *args):
-    """Create a wrapper, passing `strength` only when it was requested."""
+    """Build a wrapper, passing strength only when the wrapper supports it."""
     if strength is None:
         return cls(*args)
+
     try:
         return cls(*args, strength=strength)
-    except TypeError as e:
+    except TypeError as exc:
         raise ValueError(
-            f"{cls.__name__} does not accept `strength` yet; add it to the wrapper"
-        ) from e
+            f"{cls.__name__} does not support a custom strength yet. "
+            "Use the method's default strength, or implement strength in that wrapper first."
+        ) from exc
 
 
 def load_method(
@@ -58,15 +58,27 @@ def load_method(
     strength: float | None = None,
 ) -> Method:
     """Create a method. Imports are done here, so each method needs only its own packages."""
+    if name not in METHODS:
+        raise ValueError(f"unknown method {name!r}, choose from {METHODS}")
+
     if detect_speed and name != "audiowmark":
         raise ValueError("--detect-speed works only with --method audiowmark")
 
-    suffix = strength_suffix(strength)
+    # At the moment only audiowmark exposes a configurable embedding strength.
+    # Neural wrappers are instantiated with their defaults, so unfinished work
+    # by the AudioSeal/WavMark contributors does not block the other methods.
+    if strength is not None and name != "audiowmark":
+        raise ValueError(
+            f"Custom strength is currently supported only for audiowmark, not {name}. "
+            "Run this method with its default settings."
+        )
+
+    suffix = strength_suffix(strength) if name == "audiowmark" else ""
 
     if name == "audioseal":
         from methods.audioseal_method import AudioSealWatermarker
 
-        m = _build(AudioSealWatermarker, strength, device)
+        m = _build(AudioSealWatermarker, None, device)
         return Method(f"audioseal{suffix}", m.embed, m.detect, m.device)
 
     if name == "audiowmark":
@@ -77,10 +89,7 @@ def load_method(
         label = "audiowmark+detect-speed" if detect_speed else "audiowmark"
         return Method(f"{label}{suffix}", m.embed, lambda y: (None, m.detect(y, extra=extra)))
 
-    if name == "wavmark":
-        from methods.wavmark_method import WavMarkWatermarker
+    from methods.wavmark_method import WavMarkWatermarker
 
-        m = _build(WavMarkWatermarker, strength, device)
-        return Method(f"wavmark{suffix}", m.embed, lambda y: (None, m.detect(y)), m.device)
-
-    raise ValueError(f"unknown method {name!r}, choose from {METHODS}")
+    m = _build(WavMarkWatermarker, None, device)
+    return Method(f"wavmark{suffix}", m.embed, lambda y: (None, m.detect(y)), m.device)
