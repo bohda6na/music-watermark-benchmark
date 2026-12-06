@@ -12,7 +12,10 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+import torch
 
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
 import gradio as gr
 import numpy as np
 from attacks import all_attacks
@@ -121,10 +124,30 @@ def on_attack(name: str, y: np.ndarray | None):
 
 
 def on_detect(method, strength, detect_speed, message, z, attack_name, snr, history):
+    print(">>> DETECT BUTTON CLICKED", flush=True)
+
     if z is None:
         raise gr.Error("Embed a watermark first.")
+
+    print(">>> LOADING MODEL", flush=True)
     model = get_method(method, strength, detect_speed)
+    print(">>> MODEL LOADED", flush=True)
+
+    import time
+
+    print(">>> AUDIO SHAPE:", z.shape, flush=True)
+    print(">>> AUDIO DTYPE:", z.dtype, flush=True)
+    print(">>> AUDIO DURATION:", len(z) / SR, "seconds", flush=True)
+
+    start = time.perf_counter()
+    print(">>> STARTING WAVMARK DETECT", flush=True)
+
     prob, bits = model.detect(z)
+
+    print(">>> DETECT FINISHED", flush=True)
+    print(">>> TIME:", time.perf_counter() - start, "seconds", flush=True)
+    print(">>> WAVMARK DETECT FINISHED", flush=True)
+    print("Bits:", bits, flush=True)
     lines = [f"**{model.label}**"]
     row = {
         "method": model.label,
@@ -144,7 +167,7 @@ def on_detect(method, strength, detect_speed, message, z, attack_name, snr, hist
         row["correct bits"] = round(acc * 16)
         row["message read"] = "yes" if read else "no"
         lines += [
-            f"- decoded bits: `{"".join(map(str, bits))}`",
+            f"- decoded bits: `{''.join(map(str, bits))}`",
             f"- correct bits: **{round(acc * 16)} / 16**",
             f"- message read (at least 14/16): **{'yes' if read else 'no'}**",
         ]
@@ -153,6 +176,7 @@ def on_detect(method, strength, detect_speed, message, z, attack_name, snr, hist
     custom = strength_is_active or (method == "audiowmark" and bool(detect_speed))
     lines += ["", bd.hint_markdown(method, attack, params, custom_settings=custom)]
     history = [*(history or []), row]
+    print(">>> SENDING RESULT TO GRADIO", flush=True)
     return "\n".join(lines), history, results_tab.history_df(history)
 
 
