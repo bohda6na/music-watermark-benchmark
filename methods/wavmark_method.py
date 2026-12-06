@@ -9,8 +9,13 @@ from scripts.common import SR, resample
 class WavMarkWatermarker:
     name = "wavmark"
 
-    def __init__(self, device=None, decode_batch_size=10):
+    def __init__(self, device=None, decode_batch_size=10, strength=1.0):
         self.decode_batch_size = decode_batch_size
+        self.strength = float(strength)
+
+        if self.strength <= 0:
+            raise ValueError("Strength must be positive")
+
         self.device = device or (
             "cuda" if torch.cuda.is_available() else "cpu"
         )
@@ -35,7 +40,7 @@ class WavMarkWatermarker:
         residual = np.pad(
             residual, (0, max(0, len(x) - len(residual)))
         )[:len(x)]
-        return (x + residual).astype(np.float32)
+        return (x + self.strength * residual).astype(np.float32)
 
     def detect(self, y, sr=SR):
         y16 = resample(y, sr, 16000)
