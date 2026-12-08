@@ -189,7 +189,11 @@ def plot_heatmap(table: pd.DataFrame) -> None:
 def plot_individual(d: pd.DataFrame, method: str) -> None:
     # EnCodec was run only for AudioSeal, so it is left out to keep the plots comparable.
     part = d[(d.method == method) & ~d.attack.isin(["unwatermarked", "encodec"])].copy()
-    summary = part.groupby(["attack", "params"], sort=True)["detected"].agg(["mean", "size"]).reset_index()
+    summary = (
+        part.groupby(["attack", "params"], sort=True)["detected"]
+        .agg(["mean", "size"])
+        .reset_index()
+    )
     summary["display"] = [label(a, p) for a, p in zip(summary.attack, summary.params)]
     summary["rate"] = summary["mean"] * 100
     summary["order"] = [order_index(a, p) for a, p in zip(summary.attack, summary.params)]

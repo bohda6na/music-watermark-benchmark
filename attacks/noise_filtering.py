@@ -22,6 +22,7 @@ def gaussian_noise(x, snr_db, seed=42):
 
     return (x + noise).astype(np.float32)
 
+
 from scipy.signal import butter, sosfiltfilt
 
 
@@ -41,6 +42,7 @@ def highpass_filter(x, sr=44100, cutoff=300, order=5):
         fs=sr, output="sos"
     )
     return sosfiltfilt(sos, x).astype(np.float32)
+
 
 from scipy.signal import fftconvolve
 
@@ -62,6 +64,7 @@ def reverberation(x, sr=44100, decay=0.4, delay_ms=50, repeats=5):
     y = fftconvolve(x, impulse, mode="full")[:len(x)]
 
     return y.astype(np.float32)
+
 
 def noise_filtering_attacks(sr=44100):
     return [

@@ -67,8 +67,12 @@ def save_row(path: Path, row: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--limit", type=int, default=1, help="Number of selected tracks (default: one smoke test)")
-    parser.add_argument("--seconds", type=int, default=10, help="Audio duration, 10 for smoke test, 30 for final")
+    parser.add_argument(
+        "--limit", type=int, default=1, help="Number of selected tracks (default: one smoke test)"
+    )
+    parser.add_argument(
+        "--seconds", type=int, default=10, help="Audio duration, 10 for smoke test, 30 for final"
+    )
     parser.add_argument("--fma-dir", type=Path, default=Path("fma_small"))
     parser.add_argument("--out", type=Path, default=Path("results/wavmark_strength_sweep.csv"))
     args = parser.parse_args()

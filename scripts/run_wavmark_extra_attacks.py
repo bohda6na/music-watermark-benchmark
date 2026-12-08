@@ -7,7 +7,8 @@ using (track_id, clip duration, attack, params, strength_scale) keys.
 Usage:
   python -m scripts.run_wavmark_extra_attacks --limit 1 --seconds 10
   python -m scripts.run_wavmark_extra_attacks --limit 80 --seconds 30
-  python -m scripts.run_wavmark_extra_attacks --limit 80 --seconds 30 --attacks pitch,combined,overwrite
+  python -m scripts.run_wavmark_extra_attacks --limit 80 --seconds 30 \
+      --attacks pitch,combined,overwrite
 
 Combined cases are imported directly from attacks.combined.combined_attacks(),
 so the protocol matches the other methods. Overwrite uses
@@ -102,6 +103,7 @@ def apply_attack(name, parameter, y, model, original_message):
         from attacks.combined import overwrite
         return overwrite(y, lambda audio, msg: model.embed(audio, msg, sr=SR)).astype(np.float32)
     raise ValueError(f'Unknown attack {name}')
+
 
 def evaluate(decoded, old_message, new_message=None):
     if decoded is None:
@@ -198,7 +200,10 @@ def main():
             except Exception as exc:
                 row['error'] = f'{type(exc).__name__}: {exc}'
                 save_row(args.out, row)
-                print(f'[{index}/{len(tracks)}] {track_id} {name} {label}: ERROR {row["error"]}', flush=True)
+                print(
+                    f'[{index}/{len(tracks)}] {track_id} {name} {label}: ERROR {row["error"]}',
+                    flush=True,
+                )
     print('CSV:', args.out, flush=True)
 
 

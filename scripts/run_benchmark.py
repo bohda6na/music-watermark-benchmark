@@ -130,7 +130,9 @@ def main(argv: list[str] | None = None) -> None:
     for i, (tid, genre) in enumerate(tracks, 1):
         todo = [a for a in attacks if (str(tid), a[0], a[1]) not in done]
         need_negative = not args.no_negative and (str(tid), "unwatermarked", "-") not in done
-        need_over = args.overwrite and any((str(tid), a, p_) not in done for a, p_ in OVERWRITE_ROWS)
+        need_over = args.overwrite and any(
+            (str(tid), a, p_) not in done for a, p_ in OVERWRITE_ROWS
+        )
         if not todo and not need_negative and not need_over:
             continue
 

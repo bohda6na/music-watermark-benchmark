@@ -1,4 +1,5 @@
-"""audiowmark wrapper (https://github.com/swesterfeld/audiowmark), classical frequency-domain patchwork (close to spread spectrum).
+"""audiowmark wrapper (https://github.com/swesterfeld/audiowmark), classical
+frequency-domain patchwork (close to spread spectrum).
 
 audiowmark is a command-line tool, so every call goes through a temporary 16-bit WAV file.
 We use its short-message mode (`--short 16`) to embed the shared 16-bit message.
