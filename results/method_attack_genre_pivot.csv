@@ -1,0 +1,49 @@
+method,attack,Electronic,Experimental,Folk,Hip-Hop,Instrumental,International,Pop,Rock,all
+audioseal,aac,0.63,0.23,0.83,0.5,0.7,0.73,0.57,0.5,0.59
+audioseal,crop,0.9,0.7,1.0,0.9,0.8,0.9,0.8,0.7,0.84
+audioseal,encodec,0.18,0.06,0.18,0.14,0.18,0.1,0.12,0.12,0.14
+audioseal,gain,0.7,0.35,0.95,0.6,0.7,0.55,0.45,0.45,0.59
+audioseal,gaussian_noise,0.4,0.17,0.47,0.27,0.4,0.1,0.4,0.27,0.31
+audioseal,highpass,0.8,0.6,0.8,0.6,0.7,0.8,0.6,0.7,0.7
+audioseal,lowpass,0.9,0.4,0.8,0.6,0.7,0.6,0.6,0.5,0.64
+audioseal,mp3,0.7,0.3,0.8,0.63,0.7,0.6,0.6,0.5,0.6
+audioseal,none,0.9,0.3,0.8,0.6,0.7,0.6,0.7,0.5,0.64
+audioseal,pitch,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audioseal,reverberation,0.7,0.3,1.0,0.7,0.7,0.6,0.6,0.5,0.64
+audioseal,speed,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audioseal,time_stretch,0.25,0.15,0.32,0.22,0.3,0.12,0.15,0.1,0.2
+audioseal,unwatermarked,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,aac,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,combo lowpass3k+aac_64,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,combo mp3_64+noise_20,0.9,0.9,1.0,1.0,1.0,1.0,1.0,1.0,0.98
+audiowmark,combo pitch0.5st+mp3_128,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,combo stretch1.05x+noise_30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,crop,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,encodec,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,gain,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,gaussian_noise,0.83,0.93,0.87,0.97,0.93,0.97,0.93,0.97,0.92
+audiowmark,highpass,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,lowpass,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,mp3,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,none,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,pitch,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,reverberation,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark,speed,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,time_stretch,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark,unwatermarked,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+audiowmark + detect-speed,speed,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+audiowmark + detect-speed,unwatermarked,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+wavmark,aac,0.9,0.5,0.93,0.8,0.9,0.77,0.8,0.7,0.79
+wavmark,crop,1.0,0.6,1.0,1.0,1.0,1.0,1.0,1.0,0.95
+wavmark,encodec,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+wavmark,gain,1.0,0.55,1.0,1.0,1.0,1.0,0.95,0.85,0.92
+wavmark,gaussian_noise,0.6,0.33,0.67,0.67,0.6,0.53,0.6,0.6,0.57
+wavmark,highpass,1.0,0.6,1.0,1.0,1.0,1.0,1.0,1.0,0.95
+wavmark,lowpass,0.9,0.6,1.0,0.7,1.0,1.0,0.9,0.7,0.85
+wavmark,mp3,0.83,0.5,0.93,0.73,0.9,0.77,0.77,0.7,0.77
+wavmark,none,1.0,0.6,1.0,1.0,1.0,1.0,1.0,1.0,0.95
+wavmark,pitch,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+wavmark,reverberation,1.0,0.6,1.0,0.7,1.0,0.9,0.7,0.7,0.82
+wavmark,speed,0.5,0.3,0.5,0.42,0.5,0.42,0.4,0.32,0.42
+wavmark,time_stretch,1.0,0.6,1.0,0.98,1.0,1.0,0.98,0.8,0.92
+wavmark,unwatermarked,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

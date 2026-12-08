@@ -1,0 +1,385 @@
+method,attack,genre,rate,n_tracks,n_rows
+audioseal,aac,Electronic,0.6333333333333333,10,30
+audioseal,aac,Experimental,0.23333333333333334,10,30
+audioseal,aac,Folk,0.8333333333333334,10,30
+audioseal,aac,Hip-Hop,0.5,10,30
+audioseal,aac,Instrumental,0.7,10,30
+audioseal,aac,International,0.7333333333333333,10,30
+audioseal,aac,Pop,0.5666666666666667,10,30
+audioseal,aac,Rock,0.5,10,30
+audioseal,crop,Electronic,0.9,10,10
+audioseal,crop,Experimental,0.7,10,10
+audioseal,crop,Folk,1.0,10,10
+audioseal,crop,Hip-Hop,0.9,10,10
+audioseal,crop,Instrumental,0.8,10,10
+audioseal,crop,International,0.9,10,10
+audioseal,crop,Pop,0.8,10,10
+audioseal,crop,Rock,0.7,10,10
+audioseal,encodec,Electronic,0.18,10,50
+audioseal,encodec,Experimental,0.06,10,50
+audioseal,encodec,Folk,0.18,10,50
+audioseal,encodec,Hip-Hop,0.14,10,50
+audioseal,encodec,Instrumental,0.18,10,50
+audioseal,encodec,International,0.1,10,50
+audioseal,encodec,Pop,0.12,10,50
+audioseal,encodec,Rock,0.12,10,50
+audioseal,gain,Electronic,0.7,10,20
+audioseal,gain,Experimental,0.35,10,20
+audioseal,gain,Folk,0.95,10,20
+audioseal,gain,Hip-Hop,0.6,10,20
+audioseal,gain,Instrumental,0.7,10,20
+audioseal,gain,International,0.55,10,20
+audioseal,gain,Pop,0.45,10,20
+audioseal,gain,Rock,0.45,10,20
+audioseal,gaussian_noise,Electronic,0.4,10,30
+audioseal,gaussian_noise,Experimental,0.16666666666666666,10,30
+audioseal,gaussian_noise,Folk,0.4666666666666667,10,30
+audioseal,gaussian_noise,Hip-Hop,0.26666666666666666,10,30
+audioseal,gaussian_noise,Instrumental,0.4,10,30
+audioseal,gaussian_noise,International,0.1,10,30
+audioseal,gaussian_noise,Pop,0.4,10,30
+audioseal,gaussian_noise,Rock,0.26666666666666666,10,30
+audioseal,highpass,Electronic,0.8,10,10
+audioseal,highpass,Experimental,0.6,10,10
+audioseal,highpass,Folk,0.8,10,10
+audioseal,highpass,Hip-Hop,0.6,10,10
+audioseal,highpass,Instrumental,0.7,10,10
+audioseal,highpass,International,0.8,10,10
+audioseal,highpass,Pop,0.6,10,10
+audioseal,highpass,Rock,0.7,10,10
+audioseal,lowpass,Electronic,0.9,10,10
+audioseal,lowpass,Experimental,0.4,10,10
+audioseal,lowpass,Folk,0.8,10,10
+audioseal,lowpass,Hip-Hop,0.6,10,10
+audioseal,lowpass,Instrumental,0.7,10,10
+audioseal,lowpass,International,0.6,10,10
+audioseal,lowpass,Pop,0.6,10,10
+audioseal,lowpass,Rock,0.5,10,10
+audioseal,mp3,Electronic,0.7,10,30
+audioseal,mp3,Experimental,0.3,10,30
+audioseal,mp3,Folk,0.8,10,30
+audioseal,mp3,Hip-Hop,0.6333333333333333,10,30
+audioseal,mp3,Instrumental,0.7,10,30
+audioseal,mp3,International,0.6,10,30
+audioseal,mp3,Pop,0.6,10,30
+audioseal,mp3,Rock,0.5,10,30
+audioseal,none,Electronic,0.9,10,10
+audioseal,none,Experimental,0.3,10,10
+audioseal,none,Folk,0.8,10,10
+audioseal,none,Hip-Hop,0.6,10,10
+audioseal,none,Instrumental,0.7,10,10
+audioseal,none,International,0.6,10,10
+audioseal,none,Pop,0.7,10,10
+audioseal,none,Rock,0.5,10,10
+audioseal,pitch,Electronic,0.0,10,40
+audioseal,pitch,Experimental,0.0,10,40
+audioseal,pitch,Folk,0.0,10,40
+audioseal,pitch,Hip-Hop,0.0,10,40
+audioseal,pitch,Instrumental,0.0,10,40
+audioseal,pitch,International,0.0,10,40
+audioseal,pitch,Pop,0.0,10,40
+audioseal,pitch,Rock,0.0,10,40
+audioseal,reverberation,Electronic,0.7,10,10
+audioseal,reverberation,Experimental,0.3,10,10
+audioseal,reverberation,Folk,1.0,10,10
+audioseal,reverberation,Hip-Hop,0.7,10,10
+audioseal,reverberation,Instrumental,0.7,10,10
+audioseal,reverberation,International,0.6,10,10
+audioseal,reverberation,Pop,0.6,10,10
+audioseal,reverberation,Rock,0.5,10,10
+audioseal,speed,Electronic,0.0,10,40
+audioseal,speed,Experimental,0.0,10,40
+audioseal,speed,Folk,0.0,10,40
+audioseal,speed,Hip-Hop,0.0,10,40
+audioseal,speed,Instrumental,0.0,10,40
+audioseal,speed,International,0.0,10,40
+audioseal,speed,Pop,0.0,10,40
+audioseal,speed,Rock,0.0,10,40
+audioseal,time_stretch,Electronic,0.25,10,40
+audioseal,time_stretch,Experimental,0.15,10,40
+audioseal,time_stretch,Folk,0.325,10,40
+audioseal,time_stretch,Hip-Hop,0.225,10,40
+audioseal,time_stretch,Instrumental,0.3,10,40
+audioseal,time_stretch,International,0.125,10,40
+audioseal,time_stretch,Pop,0.15,10,40
+audioseal,time_stretch,Rock,0.1,10,40
+audioseal,unwatermarked,Electronic,0.0,10,10
+audioseal,unwatermarked,Experimental,0.0,10,10
+audioseal,unwatermarked,Folk,0.0,10,10
+audioseal,unwatermarked,Hip-Hop,0.0,10,10
+audioseal,unwatermarked,Instrumental,0.0,10,10
+audioseal,unwatermarked,International,0.0,10,10
+audioseal,unwatermarked,Pop,0.0,10,10
+audioseal,unwatermarked,Rock,0.0,10,10
+audiowmark,aac,Electronic,1.0,10,30
+audiowmark,aac,Experimental,1.0,10,30
+audiowmark,aac,Folk,1.0,10,30
+audiowmark,aac,Hip-Hop,1.0,10,30
+audiowmark,aac,Instrumental,1.0,10,30
+audiowmark,aac,International,1.0,10,30
+audiowmark,aac,Pop,1.0,10,30
+audiowmark,aac,Rock,1.0,10,30
+audiowmark,combo lowpass3k+aac_64,Electronic,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,Experimental,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,Folk,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,Hip-Hop,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,Instrumental,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,International,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,Pop,1.0,10,10
+audiowmark,combo lowpass3k+aac_64,Rock,1.0,10,10
+audiowmark,combo mp3_64+noise_20,Electronic,0.9,10,10
+audiowmark,combo mp3_64+noise_20,Experimental,0.9,10,10
+audiowmark,combo mp3_64+noise_20,Folk,1.0,10,10
+audiowmark,combo mp3_64+noise_20,Hip-Hop,1.0,10,10
+audiowmark,combo mp3_64+noise_20,Instrumental,1.0,10,10
+audiowmark,combo mp3_64+noise_20,International,1.0,10,10
+audiowmark,combo mp3_64+noise_20,Pop,1.0,10,10
+audiowmark,combo mp3_64+noise_20,Rock,1.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Electronic,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Experimental,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Folk,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Hip-Hop,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Instrumental,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,International,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Pop,0.0,10,10
+audiowmark,combo pitch0.5st+mp3_128,Rock,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Electronic,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Experimental,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Folk,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Hip-Hop,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Instrumental,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,International,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Pop,0.0,10,10
+audiowmark,combo stretch1.05x+noise_30,Rock,0.0,10,10
+audiowmark,crop,Electronic,1.0,10,10
+audiowmark,crop,Experimental,1.0,10,10
+audiowmark,crop,Folk,1.0,10,10
+audiowmark,crop,Hip-Hop,1.0,10,10
+audiowmark,crop,Instrumental,1.0,10,10
+audiowmark,crop,International,1.0,10,10
+audiowmark,crop,Pop,1.0,10,10
+audiowmark,crop,Rock,1.0,10,10
+audiowmark,encodec,Electronic,0.0,10,50
+audiowmark,encodec,Experimental,0.0,10,50
+audiowmark,encodec,Folk,0.0,10,50
+audiowmark,encodec,Hip-Hop,0.0,10,50
+audiowmark,encodec,Instrumental,0.0,10,50
+audiowmark,encodec,International,0.0,10,50
+audiowmark,encodec,Pop,0.0,10,50
+audiowmark,encodec,Rock,0.0,10,50
+audiowmark,gain,Electronic,1.0,10,20
+audiowmark,gain,Experimental,1.0,10,20
+audiowmark,gain,Folk,1.0,10,20
+audiowmark,gain,Hip-Hop,1.0,10,20
+audiowmark,gain,Instrumental,1.0,10,20
+audiowmark,gain,International,1.0,10,20
+audiowmark,gain,Pop,1.0,10,20
+audiowmark,gain,Rock,1.0,10,20
+audiowmark,gaussian_noise,Electronic,0.8333333333333334,10,30
+audiowmark,gaussian_noise,Experimental,0.9333333333333333,10,30
+audiowmark,gaussian_noise,Folk,0.8666666666666667,10,30
+audiowmark,gaussian_noise,Hip-Hop,0.9666666666666667,10,30
+audiowmark,gaussian_noise,Instrumental,0.9333333333333333,10,30
+audiowmark,gaussian_noise,International,0.9666666666666667,10,30
+audiowmark,gaussian_noise,Pop,0.9333333333333333,10,30
+audiowmark,gaussian_noise,Rock,0.9666666666666667,10,30
+audiowmark,highpass,Electronic,1.0,10,10
+audiowmark,highpass,Experimental,1.0,10,10
+audiowmark,highpass,Folk,1.0,10,10
+audiowmark,highpass,Hip-Hop,1.0,10,10
+audiowmark,highpass,Instrumental,1.0,10,10
+audiowmark,highpass,International,1.0,10,10
+audiowmark,highpass,Pop,1.0,10,10
+audiowmark,highpass,Rock,1.0,10,10
+audiowmark,lowpass,Electronic,1.0,10,10
+audiowmark,lowpass,Experimental,1.0,10,10
+audiowmark,lowpass,Folk,1.0,10,10
+audiowmark,lowpass,Hip-Hop,1.0,10,10
+audiowmark,lowpass,Instrumental,1.0,10,10
+audiowmark,lowpass,International,1.0,10,10
+audiowmark,lowpass,Pop,1.0,10,10
+audiowmark,lowpass,Rock,1.0,10,10
+audiowmark,mp3,Electronic,1.0,10,30
+audiowmark,mp3,Experimental,1.0,10,30
+audiowmark,mp3,Folk,1.0,10,30
+audiowmark,mp3,Hip-Hop,1.0,10,30
+audiowmark,mp3,Instrumental,1.0,10,30
+audiowmark,mp3,International,1.0,10,30
+audiowmark,mp3,Pop,1.0,10,30
+audiowmark,mp3,Rock,1.0,10,30
+audiowmark,none,Electronic,1.0,10,10
+audiowmark,none,Experimental,1.0,10,10
+audiowmark,none,Folk,1.0,10,10
+audiowmark,none,Hip-Hop,1.0,10,10
+audiowmark,none,Instrumental,1.0,10,10
+audiowmark,none,International,1.0,10,10
+audiowmark,none,Pop,1.0,10,10
+audiowmark,none,Rock,1.0,10,10
+audiowmark,pitch,Electronic,0.0,10,40
+audiowmark,pitch,Experimental,0.0,10,40
+audiowmark,pitch,Folk,0.0,10,40
+audiowmark,pitch,Hip-Hop,0.0,10,40
+audiowmark,pitch,Instrumental,0.0,10,40
+audiowmark,pitch,International,0.0,10,40
+audiowmark,pitch,Pop,0.0,10,40
+audiowmark,pitch,Rock,0.0,10,40
+audiowmark,reverberation,Electronic,1.0,10,10
+audiowmark,reverberation,Experimental,1.0,10,10
+audiowmark,reverberation,Folk,1.0,10,10
+audiowmark,reverberation,Hip-Hop,1.0,10,10
+audiowmark,reverberation,Instrumental,1.0,10,10
+audiowmark,reverberation,International,1.0,10,10
+audiowmark,reverberation,Pop,1.0,10,10
+audiowmark,reverberation,Rock,1.0,10,10
+audiowmark,speed,Electronic,0.0,10,40
+audiowmark,speed,Experimental,0.0,10,40
+audiowmark,speed,Folk,0.0,10,40
+audiowmark,speed,Hip-Hop,0.0,10,40
+audiowmark,speed,Instrumental,0.0,10,40
+audiowmark,speed,International,0.0,10,40
+audiowmark,speed,Pop,0.0,10,40
+audiowmark,speed,Rock,0.0,10,40
+audiowmark,time_stretch,Electronic,0.0,10,40
+audiowmark,time_stretch,Experimental,0.0,10,40
+audiowmark,time_stretch,Folk,0.0,10,40
+audiowmark,time_stretch,Hip-Hop,0.0,10,40
+audiowmark,time_stretch,Instrumental,0.0,10,40
+audiowmark,time_stretch,International,0.0,10,40
+audiowmark,time_stretch,Pop,0.0,10,40
+audiowmark,time_stretch,Rock,0.0,10,40
+audiowmark,unwatermarked,Electronic,0.0,10,10
+audiowmark,unwatermarked,Experimental,0.0,10,10
+audiowmark,unwatermarked,Folk,0.0,10,10
+audiowmark,unwatermarked,Hip-Hop,0.0,10,10
+audiowmark,unwatermarked,Instrumental,0.0,10,10
+audiowmark,unwatermarked,International,0.0,10,10
+audiowmark,unwatermarked,Pop,0.0,10,10
+audiowmark,unwatermarked,Rock,0.0,10,10
+audiowmark + detect-speed,speed,Electronic,1.0,10,40
+audiowmark + detect-speed,speed,Experimental,1.0,10,40
+audiowmark + detect-speed,speed,Folk,1.0,10,40
+audiowmark + detect-speed,speed,Hip-Hop,1.0,10,40
+audiowmark + detect-speed,speed,Instrumental,1.0,10,40
+audiowmark + detect-speed,speed,International,1.0,10,40
+audiowmark + detect-speed,speed,Pop,1.0,10,40
+audiowmark + detect-speed,speed,Rock,1.0,10,40
+audiowmark + detect-speed,unwatermarked,Electronic,0.0,10,10
+audiowmark + detect-speed,unwatermarked,Experimental,0.0,10,10
+audiowmark + detect-speed,unwatermarked,Folk,0.0,10,10
+audiowmark + detect-speed,unwatermarked,Hip-Hop,0.0,10,10
+audiowmark + detect-speed,unwatermarked,Instrumental,0.0,10,10
+audiowmark + detect-speed,unwatermarked,International,0.0,10,10
+audiowmark + detect-speed,unwatermarked,Pop,0.0,10,10
+audiowmark + detect-speed,unwatermarked,Rock,0.0,10,10
+wavmark,aac,Electronic,0.9,10,30
+wavmark,aac,Experimental,0.5,10,30
+wavmark,aac,Folk,0.9333333333333333,10,30
+wavmark,aac,Hip-Hop,0.8,10,30
+wavmark,aac,Instrumental,0.9,10,30
+wavmark,aac,International,0.7666666666666667,10,30
+wavmark,aac,Pop,0.8,10,30
+wavmark,aac,Rock,0.7,10,30
+wavmark,crop,Electronic,1.0,10,10
+wavmark,crop,Experimental,0.6,10,10
+wavmark,crop,Folk,1.0,10,10
+wavmark,crop,Hip-Hop,1.0,10,10
+wavmark,crop,Instrumental,1.0,10,10
+wavmark,crop,International,1.0,10,10
+wavmark,crop,Pop,1.0,10,10
+wavmark,crop,Rock,1.0,10,10
+wavmark,encodec,Electronic,0.0,10,50
+wavmark,encodec,Experimental,0.0,10,50
+wavmark,encodec,Folk,0.0,10,50
+wavmark,encodec,Hip-Hop,0.0,10,50
+wavmark,encodec,Instrumental,0.0,10,50
+wavmark,encodec,International,0.0,10,50
+wavmark,encodec,Pop,0.0,10,50
+wavmark,encodec,Rock,0.0,10,50
+wavmark,gain,Electronic,1.0,10,20
+wavmark,gain,Experimental,0.55,10,20
+wavmark,gain,Folk,1.0,10,20
+wavmark,gain,Hip-Hop,1.0,10,20
+wavmark,gain,Instrumental,1.0,10,20
+wavmark,gain,International,1.0,10,20
+wavmark,gain,Pop,0.95,10,20
+wavmark,gain,Rock,0.85,10,20
+wavmark,gaussian_noise,Electronic,0.6,10,30
+wavmark,gaussian_noise,Experimental,0.3333333333333333,10,30
+wavmark,gaussian_noise,Folk,0.6666666666666666,10,30
+wavmark,gaussian_noise,Hip-Hop,0.6666666666666666,10,30
+wavmark,gaussian_noise,Instrumental,0.6,10,30
+wavmark,gaussian_noise,International,0.5333333333333333,10,30
+wavmark,gaussian_noise,Pop,0.6,10,30
+wavmark,gaussian_noise,Rock,0.6,10,30
+wavmark,highpass,Electronic,1.0,10,10
+wavmark,highpass,Experimental,0.6,10,10
+wavmark,highpass,Folk,1.0,10,10
+wavmark,highpass,Hip-Hop,1.0,10,10
+wavmark,highpass,Instrumental,1.0,10,10
+wavmark,highpass,International,1.0,10,10
+wavmark,highpass,Pop,1.0,10,10
+wavmark,highpass,Rock,1.0,10,10
+wavmark,lowpass,Electronic,0.9,10,10
+wavmark,lowpass,Experimental,0.6,10,10
+wavmark,lowpass,Folk,1.0,10,10
+wavmark,lowpass,Hip-Hop,0.7,10,10
+wavmark,lowpass,Instrumental,1.0,10,10
+wavmark,lowpass,International,1.0,10,10
+wavmark,lowpass,Pop,0.9,10,10
+wavmark,lowpass,Rock,0.7,10,10
+wavmark,mp3,Electronic,0.8333333333333334,10,30
+wavmark,mp3,Experimental,0.5,10,30
+wavmark,mp3,Folk,0.9333333333333333,10,30
+wavmark,mp3,Hip-Hop,0.7333333333333333,10,30
+wavmark,mp3,Instrumental,0.9,10,30
+wavmark,mp3,International,0.7666666666666667,10,30
+wavmark,mp3,Pop,0.7666666666666667,10,30
+wavmark,mp3,Rock,0.7,10,30
+wavmark,none,Electronic,1.0,10,10
+wavmark,none,Experimental,0.6,10,10
+wavmark,none,Folk,1.0,10,10
+wavmark,none,Hip-Hop,1.0,10,10
+wavmark,none,Instrumental,1.0,10,10
+wavmark,none,International,1.0,10,10
+wavmark,none,Pop,1.0,10,10
+wavmark,none,Rock,1.0,10,10
+wavmark,pitch,Electronic,0.0,10,40
+wavmark,pitch,Experimental,0.0,10,40
+wavmark,pitch,Folk,0.0,10,40
+wavmark,pitch,Hip-Hop,0.0,10,40
+wavmark,pitch,Instrumental,0.0,10,40
+wavmark,pitch,International,0.0,10,40
+wavmark,pitch,Pop,0.0,10,40
+wavmark,pitch,Rock,0.0,10,40
+wavmark,reverberation,Electronic,1.0,10,10
+wavmark,reverberation,Experimental,0.6,10,10
+wavmark,reverberation,Folk,1.0,10,10
+wavmark,reverberation,Hip-Hop,0.7,10,10
+wavmark,reverberation,Instrumental,1.0,10,10
+wavmark,reverberation,International,0.9,10,10
+wavmark,reverberation,Pop,0.7,10,10
+wavmark,reverberation,Rock,0.7,10,10
+wavmark,speed,Electronic,0.5,10,40
+wavmark,speed,Experimental,0.3,10,40
+wavmark,speed,Folk,0.5,10,40
+wavmark,speed,Hip-Hop,0.425,10,40
+wavmark,speed,Instrumental,0.5,10,40
+wavmark,speed,International,0.425,10,40
+wavmark,speed,Pop,0.4,10,40
+wavmark,speed,Rock,0.325,10,40
+wavmark,time_stretch,Electronic,1.0,10,40
+wavmark,time_stretch,Experimental,0.6,10,40
+wavmark,time_stretch,Folk,1.0,10,40
+wavmark,time_stretch,Hip-Hop,0.975,10,40
+wavmark,time_stretch,Instrumental,1.0,10,40
+wavmark,time_stretch,International,1.0,10,40
+wavmark,time_stretch,Pop,0.975,10,40
+wavmark,time_stretch,Rock,0.8,10,40
+wavmark,unwatermarked,Electronic,0.0,10,10
+wavmark,unwatermarked,Experimental,0.0,10,10
+wavmark,unwatermarked,Folk,0.0,10,10
+wavmark,unwatermarked,Hip-Hop,0.0,10,10
+wavmark,unwatermarked,Instrumental,0.0,10,10
+wavmark,unwatermarked,International,0.0,10,10
+wavmark,unwatermarked,Pop,0.0,10,10
+wavmark,unwatermarked,Rock,0.0,10,10

@@ -1,10 +1,10 @@
 attack,value,detect_speed,plain
 pitch (semitones),-0.5,0.0,0.0
-pitch (semitones),-0.25,0.0,0.0
-pitch (semitones),-0.1,1.0,0.7
+pitch (semitones),-0.25,0.0,0.0125
+pitch (semitones),-0.1,1.0,0.425
 pitch (semitones),0.0,1.0,1.0
-pitch (semitones),0.1,0.4,0.4
-pitch (semitones),0.25,0.0,0.0
+pitch (semitones),0.1,0.4,0.3375
+pitch (semitones),0.25,0.0,0.0125
 pitch (semitones),0.5,0.0,0.0
 speed,0.97,1.0,0.0
 speed,0.98,1.0,0.0

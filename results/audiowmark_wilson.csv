@@ -1,0 +1,8 @@
+experiment,condition,k,n,rate,ci_low,ci_high
+combined,combo lowpass3k+aac_64,80,80,1.0,0.954180263735425,1.0
+combined,combo mp3_64+noise_20,78,80,0.975,0.9133539994467789,0.9931172511018748
+combined,combo pitch0.5st+mp3_128,0,80,0.0,-3.469446951953614e-18,0.0458197362645751
+combined,combo stretch1.05x+noise_30,0,80,0.0,-3.469446951953614e-18,0.0458197362645751
+overwrite,original before overwrite,80,80,1.0,0.954180263735425,1.0
+overwrite,original after overwrite,36,80,0.45,0.3457751037437976,0.5588068698826599
+overwrite,second after overwrite,44,80,0.55,0.4411931301173402,0.6542248962562025
