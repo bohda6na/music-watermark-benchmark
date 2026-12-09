@@ -38,7 +38,7 @@ each method stops working.
 | AudioSeal: watermark found | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
 Files: `results/audiowmark_tolerance.csv`, `results/wavmark_extra_attacks.csv`,
-`results/results_audioseal_pitchfine.csv`.
+`results/audioseal_pitchfine.csv`.
 
 - A tenth of a semitone (about 0.6% in frequency) is enough to remove the WavMark and
   AudioSeal watermarks completely, including AudioSeal's detector. AudioSeal's mean bit
@@ -55,7 +55,7 @@ In the CSV files the method name carries the strength, e.g. `audioseal@s0.5`.
 
 ![Robustness vs embedding SNR](../../plots/final/robustness_vs_snr.png)
 
-Message read, AudioSeal (`results/results_audioseal_s*.csv`; scale 1 is the main run):
+Message read, AudioSeal (`results/audioseal_strength_s*.csv`; scale 1 is the main run):
 
 | Scale | Mean SNR, dB | none | MP3 32 kbps | noise 20 dB | noise 10 dB | low-pass 3 kHz |
 |---|---|---|---|---|---|---|
@@ -103,7 +103,7 @@ Chains of two realistic transformations (attack name `combo`).
 | pitch +0.5 st, then MP3 128 kbps | 0.00 | 0.00 | 0.00 | 0.00 |
 
 Files: `results/audiowmark_combined.csv`, `results/wavmark_extra_attacks.csv`,
-`results/results_audioseal_combo.csv`.
+`results/audioseal_combo.csv`.
 
 - Each chain behaves like its harder part. Whatever survives the single attacks also
   survives the chain, and any chain with a pitch shift removes every watermark.
@@ -122,7 +122,7 @@ watermarked track. We then decode once and check both messages.
 | AudioSeal detector fires | - | - | 1.00 |
 
 Files: `results/audiowmark_overwrite.csv`, `results/wavmark_extra_attacks.csv`,
-`results/results_audioseal_combo.csv` (attacks `overwrite` and `overwrite_second`).
+`results/audioseal_combo.csv` (attacks `overwrite` and `overwrite_second`).
 
 - None of the methods protects the original message from being overwritten by the same
   method. WavMark and AudioSeal lose it in every track; audiowmark keeps it in 45%.

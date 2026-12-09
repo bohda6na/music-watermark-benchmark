@@ -85,7 +85,7 @@ All three methods are run on the same 80 tracks and the same 34 conditions. Mess
 
 ## Results: extended experiments
 
-audiowmark experiments are in notebooks 02-09, WavMark experiments in `scripts/run_wavmark_strength.py` and `scripts/run_wavmark_extra_attacks.py`. All on the same 80 tracks unless stated otherwise. Intervals are 95% Wilson intervals.
+audiowmark experiments are in notebooks 02-09, WavMark experiments in `scripts/run_wavmark_strength.py` and `scripts/run_wavmark_extra_attacks.py`, AudioSeal experiments in `scripts/run_benchmark.py` (`--strength`, `--pitch-fine`, `--combined`, `--overwrite`; files `results/audioseal_*.csv`). Results section of the report with all tables: [`docs/report/results.md`](docs/report/results.md). All on the same 80 tracks unless stated otherwise. Intervals are 95% Wilson intervals.
 
 ### Robustness at equal audio quality (strength sweep)
 
@@ -101,51 +101,71 @@ audiowmark `--strength` 5 / 10 (default) / 15 / 20, 80 tracks, 5 conditions (`re
 - A stronger watermark (lower SNR) is more robust: at 10 dB noise detection grows from 0.19 to 0.96 as the SNR falls from 36.7 to 25.1 dB.
 - **At WavMark's quality** (strength 5, 36.7 dB vs WavMark's 37.3 dB) audiowmark still reads more under 10 dB noise (0.19 [0.12-0.29] vs 0.01 [0.00-0.07]); under MP3 32 kbps the difference is no longer clear (0.54 [0.43-0.64] vs 0.44 [0.33-0.55]).
 - **At AudioSeal's quality** (strength 20, 25.1 dB vs 25.5 dB) audiowmark reads the message under 10 dB noise in 0.96 of tracks, AudioSeal in 0.18 (its detector: 0.96).
-- This matches mean SNR, not each track's SNR, and covers only these 5 conditions. AudioSeal has no strength setting in our wrapper.
+- This matches mean SNR, not each track's SNR, and covers only these 5 conditions.
+
+AudioSeal: the watermark is scaled by 0.25 / 0.5 / 1 (default) / 2 before it is added (`results/audioseal_strength_s*.csv`, method name e.g. `audioseal@s0.5`; scale 1 is the main run). Message read:
+
+| Scale | Mean embedding SNR (dB) | none | low-pass 3 kHz | MP3 32 kbps | noise 20 dB | noise 10 dB |
+|---|---|---|---|---|---|---|
+| 0.25 | 37.5 | 0.05 [0.02-0.12] | 0.03 [0.01-0.09] | 0.05 [0.02-0.12] | 0.01 [0.00-0.07] | 0.00 [0.00-0.05] |
+| 0.5 | 31.5 | 0.16 [0.10-0.26] | 0.15 [0.09-0.24] | 0.15 [0.09-0.24] | 0.06 [0.03-0.14] | 0.03 [0.01-0.09] |
+| 1 (default) | 25.5 | 0.64 [0.53-0.73] | 0.64 [0.53-0.73] | 0.59 [0.48-0.69] | 0.33 [0.23-0.43] | 0.18 [0.11-0.27] |
+| 2 | 19.5 | 0.86 [0.77-0.92] | 0.86 [0.77-0.92] | 0.84 [0.74-0.90] | 0.71 [0.61-0.80] | 0.46 [0.36-0.57] |
+
+- At about 31 dB audiowmark (strength 10) reads the message with no attack in 1.00 of tracks, AudioSeal (scale 0.5) in 0.16. Even at 19.5 dB, about 6 dB stronger than audiowmark's strongest setting, AudioSeal reads it in 0.86.
+- AudioSeal's detector needs much less than its message: with no attack it finds the mark in 0.09 / 0.99 / 1.00 / 1.00 of tracks at scale 0.25 / 0.5 / 1 / 2, under noise 10 dB in 0.00 / 0.73 / 0.96 / 0.96.
+
+![Robustness vs embedding SNR, three methods](plots/final/robustness_vs_snr.png)
+
+All three methods on one plot (`python -m scripts.plot_robustness_vs_snr`, table `results/summary/robustness_vs_snr.csv`). WavMark was run under attacks only at its default strength, so it is one point per panel.
 - WavMark residual scaling 0.5 / 1.0 / 1.5 (no attack only, `results/wavmark_strength_sweep.csv`): message read 0.85 / 0.93 / 0.93 at mean SNR 35.4 / 32.5 / 30.5 dB. This script uses its own processing path (its SNR at scale 1.0 is 32.5 dB vs 37.3 dB in the main run), so compare these numbers only with each other.
 
 ### Fine pitch shift and tolerance
 
-`results/audiowmark_tolerance_raw.csv`, `results/wavmark_extra_attacks.csv`, plot `plots/final/audiowmark_tolerance.png`. audiowmark plain: pitch on 80 tracks, speed and stretch on 10 tracks. audiowmark with `--detect-speed`: 5 tracks, so those numbers are indicative only.
+`results/audiowmark_tolerance_raw.csv`, `results/wavmark_extra_attacks.csv`, `results/audioseal_pitchfine.csv`, plot `plots/final/audiowmark_tolerance.png`. audiowmark plain: pitch on 80 tracks, speed and stretch on 10 tracks. audiowmark with `--detect-speed`: 5 tracks, so those numbers are indicative only.
 
-| Change | audiowmark (n) | audiowmark + `--detect-speed` (5 tracks) | WavMark (80) |
-|---|---|---|---|
-| pitch -0.5 / -0.25 / -0.1 semitones | 0.00 / 0.01 / 0.43 (80) | 0.0 / 0.0 / 1.0 | 0.00 for all |
-| pitch +0.1 / +0.25 / +0.5 semitones | 0.34 / 0.01 / 0.00 (80) | 0.4 / 0.0 / 0.0 | 0.00 for all |
-| speed 0.97 / 0.98 / 0.99 / 1.01 / 1.02 / 1.03x | 0.00 for all (10) | 1.0 for all | - |
-| time stretch 0.97 to 1.03x (not 1.00) | 0.00 for all (10) | 0.0 for all | - |
+| Change | audiowmark (n) | audiowmark + `--detect-speed` (5 tracks) | WavMark (80) | AudioSeal (80) |
+|---|---|---|---|---|
+| pitch -0.5 / -0.25 / -0.1 semitones | 0.00 / 0.01 / 0.43 (80) | 0.0 / 0.0 / 1.0 | 0.00 for all | 0.00 / 0.00 / 0.01 |
+| pitch +0.1 / +0.25 / +0.5 semitones | 0.34 / 0.01 / 0.00 (80) | 0.4 / 0.0 / 0.0 | 0.00 for all | 0.00 for all |
+| speed 0.97 / 0.98 / 0.99 / 1.01 / 1.02 / 1.03x | 0.00 for all (10) | 1.0 for all | - | - |
+| time stretch 0.97 to 1.03x (not 1.00) | 0.00 for all (10) | 0.0 for all | - | - |
 
-- The tolerance is very small. For audiowmark a pitch change of 0.1 semitone already loses the message in more than half of the tracks, and 0.25 semitone in 79 of 80. WavMark loses it at 0.1 semitone in all 80 tracks. The ±1 semitone in the main benchmark is far beyond both limits.
+- The tolerance is very small. For audiowmark a pitch change of 0.1 semitone already loses the message in more than half of the tracks, and 0.25 semitone in 79 of 80. WavMark loses it at 0.1 semitone in all 80 tracks, AudioSeal in 79 of 80 (-0.1) and 80 of 80 (+0.1), and AudioSeal's detector fires in none of the 480 fine-pitch cases (mean bit accuracy 0.45-0.53, chance). The ±1 semitone in the main benchmark is far beyond both limits.
 - A speed or time-stretch change of 1% is enough to lose the audiowmark message.
 - **`--detect-speed`** compensates speed changes: 1.00 at all four benchmark speeds (0.9x, 0.95x, 1.05x, 1.1x) on all 80 tracks, with no false positives on the 80 unwatermarked tracks (`results/results_audiowmark_detect_speed.csv`, notebook 03). It does not help for time stretch, and for pitch only at 0.1 semitone. It is kept out of the main comparison because AudioSeal and WavMark have no equivalent.
 
 ### Combined attacks
 
-Four chains from `attacks/combined.py`, 80 tracks (`results/audiowmark_combined.csv`, `results/wavmark_extra_attacks.csv`, plot `plots/final/audiowmark_combined.png`).
+Four chains from `attacks/combined.py`, 80 tracks (`results/audiowmark_combined.csv`, `results/wavmark_extra_attacks.csv`, `results/audioseal_combo.csv`, plot `plots/final/audiowmark_combined.png`).
 
-| Chain | audiowmark | WavMark |
-|---|---|---|
-| low-pass 3 kHz, then AAC 64 kbps | 1.00 [0.95-1.00] | 0.74 [0.63-0.82] |
-| MP3 64 kbps, then noise 20 dB | 0.97 [0.91-0.99] | 0.16 [0.10-0.26] |
-| time stretch 1.05x, then noise 30 dB | 0.00 [0.00-0.05] | 0.84 [0.74-0.90] |
-| pitch +0.5 semitone, then MP3 128 kbps | 0.00 [0.00-0.05] | 0.00 [0.00-0.05] |
+| Chain | audiowmark | WavMark | AudioSeal: message read | AudioSeal: watermark found |
+|---|---|---|---|---|
+| low-pass 3 kHz, then AAC 64 kbps | 1.00 [0.95-1.00] | 0.74 [0.63-0.82] | 0.64 [0.53-0.73] | 1.00 [0.95-1.00] |
+| MP3 64 kbps, then noise 20 dB | 0.97 [0.91-0.99] | 0.16 [0.10-0.26] | 0.33 [0.23-0.43] | 1.00 [0.95-1.00] |
+| time stretch 1.05x, then noise 30 dB | 0.00 [0.00-0.05] | 0.84 [0.74-0.90] | 0.21 [0.14-0.31] | 0.00 [0.00-0.05] |
+| pitch +0.5 semitone, then MP3 128 kbps | 0.00 [0.00-0.05] | 0.00 [0.00-0.05] | 0.00 [0.00-0.05] | 0.00 [0.00-0.05] |
 
 - audiowmark keeps its single-attack behaviour in chains: compression plus filtering or noise is survived, anything with a time or pitch change is not.
 - For WavMark the chains are harder than each attack alone: MP3 64 kbps alone 0.91 and noise 20 dB alone 0.78, but the chain gives 0.16. Time stretch with noise is still survived (0.84).
+- AudioSeal gives the same rates as for the harder single attack (for example 0.33 for MP3 64 kbps + noise 20 dB, noise 20 dB alone 0.33); its detector fires on both compression chains in every track and on neither chain with a time or pitch change.
 
 ### Overwrite with a second message
 
-The watermarked track is watermarked again with a second message `5a3c` by the same method (`results/audiowmark_overwrite.csv`, `results/wavmark_extra_attacks.csv`, plots `plots/final/audiowmark_overwrite*.png`).
+The watermarked track is watermarked again with a second message `5a3c` by the same method (`results/audiowmark_overwrite.csv`, `results/wavmark_extra_attacks.csv`, `results/audioseal_combo.csv`, plots `plots/final/audiowmark_overwrite*.png`).
 
-| | audiowmark | WavMark |
-|---|---|---|
-| original message before overwrite | 1.00 [0.95-1.00] | - |
-| original message after overwrite | 0.45 [0.35-0.56] | 0.00 [0.00-0.05] |
-| second message after overwrite | 0.55 [0.44-0.65] | 0.94 [0.86-0.97] |
+| | audiowmark | WavMark | AudioSeal |
+|---|---|---|---|
+| original message before overwrite | 1.00 [0.95-1.00] | - | - |
+| original message after overwrite | 0.45 [0.35-0.56] | 0.00 [0.00-0.05] | 0.00 [0.00-0.05] |
+| second message after overwrite | 0.55 [0.44-0.65] | 0.94 [0.86-0.97] | 0.21 [0.14-0.31] |
+| AudioSeal detector after overwrite | - | - | 1.00 [0.95-1.00] |
 
 - audiowmark: in every track exactly one of the two messages is read (36 the original, 44 the second, never both, never none). By genre the original survives in 1 to 6 of 10 tracks (`results/audiowmark_overwrite_genres.csv`); with 10 tracks per genre this is not a genre effect we can claim.
 - WavMark: the second message replaces the first in 75 of 80 tracks; the original is never read.
-- So for both methods a second embedding can remove or replace the first mark, which matters for provenance use.
+- AudioSeal: the original message is never read and the second only in 17 of 80 tracks (mean 4 and 12 of 16 bits), but the detector fires in every track: it shows that some mark is present, not whose.
+- `5a3c` is the bitwise complement of `a5c3`, so the two bit accuracies of one decode always sum to 1. This is the hardest case for the original message.
+- So for all three methods a second embedding can remove or replace the first mark, which matters for provenance use.
 
 ### Noise follow-up (audiowmark)
 
@@ -164,20 +184,19 @@ The main run uses one noise seed (42). Notebook 06 repeats noise at 20 and 10 dB
 ### Plots
 
 `plots/midterm/`: comparison of the three methods, heatmap, per-method attack plots, genres, noise, unwatermarked controls.
-`plots/final/`: `audiowmark_robustness_vs_snr.png`, `audiowmark_strength.png`, `audiowmark_tolerance.png`, `audiowmark_combined.png`, `audiowmark_overwrite.png`, `audiowmark_overwrite_genres.png`.
+`plots/final/`: `robustness_vs_snr.png` (three methods), `audiowmark_robustness_vs_snr.png`, `audiowmark_strength.png`, `audiowmark_tolerance.png`, `audiowmark_combined.png`, `audiowmark_overwrite.png`, `audiowmark_overwrite_genres.png`.
 
 ## Limitations
 
 - 80 tracks (10 per genre, the first by `track_id`, not random), 30-s clips, source files already mp3 decoded to WAV. Genre-level conclusions are preliminary.
-- One message; the main tables use each method's default strength, so the methods are not at equal audio quality. The strength sweep covers audiowmark on 5 conditions only.
+- One message; the main tables use each method's default strength, so the methods are not at equal audio quality. The strength sweeps cover audiowmark and AudioSeal on 5 conditions; WavMark only without attacks (under attacks it would take about 9 h on a laptop GPU).
 - SNR measures how much the signal changed, not how audible the change is. We ran no listening tests.
 - Some extended audiowmark experiments use fewer tracks: identity and speed/stretch tolerance 10 tracks, `--detect-speed` tolerance 5 tracks.
 - EnCodec was run with one model (24 kHz); no other neural codec was tested.
-- AudioSeal has no extended experiments.
 
 ## What did not work and open questions
 
-- **Pitch shift breaks every method we tested**, already at 0.1 semitone for WavMark and 0.25 semitone for audiowmark. `--detect-speed` does not fix it. We did not find a setup where any method survives a pitch shift of 1 semitone, and we did not build our own approach for it (optional in the proposal).
+- **Pitch shift breaks every method we tested**, already at 0.1 semitone for WavMark and AudioSeal and 0.25 semitone for audiowmark. `--detect-speed` does not fix it. We did not find a setup where any method survives a pitch shift of 1 semitone, and we did not build our own approach for it (optional in the proposal).
 - **EnCodec removes the audiowmark and WavMark marks at every bitrate**, even 24 kbps. We did not find out why.
 - **AudioSeal reads the 16-bit message in only 64% of tracks with no attack**, while its own detector finds the watermark in 100%. We do not know why crop to 50% reads the message more often (0.84) than no attack.
 - **WavMark behaves unevenly under speed:** 0.85 at 0.9x, 0.00 at 0.95x and 1.05x, 0.84 at 1.1x. Not investigated.
@@ -221,6 +240,18 @@ python scripts/run_wavmark_strength.py --limit 80 --seconds 30
 python -m scripts.run_wavmark_extra_attacks --limit 80 --seconds 30 --attacks pitch,combined,overwrite
 ```
 
+AudioSeal (about 50 min on a laptop GPU for all of them):
+
+```bash
+python -m scripts.run_benchmark --method audioseal --wav-dir <wav-folder> --no-negative --attacks pitch --pitch-fine \
+    --params=-0.5st --params=-0.25st --params=-0.1st --params +0.1st +0.25st +0.5st --out results/audioseal_pitchfine.csv
+python -m scripts.run_benchmark --method audioseal --wav-dir <wav-folder> --no-negative \
+    --attacks combo --combined --overwrite --out results/audioseal_combo.csv
+python -m scripts.run_benchmark --method audioseal --wav-dir <wav-folder> --strength 0.5 \
+    --attacks none mp3 gaussian_noise lowpass --params - 32kbps snr_db=20 snr_db=10 cutoff=3000   # -> results/audioseal_strength_s0.5.csv
+python -m scripts.plot_robustness_vs_snr     # plots/final/robustness_vs_snr.png
+```
+
 5. **Interactive demo** (Upload, Embed, Attack, Detect, Results) on any track, with the same wrappers and attacks as the benchmark:
 
 ```bash
@@ -247,7 +278,7 @@ AudioSeal details: [`docs/audioseal.md`](docs/audioseal.md). It runs on an NVIDI
 ```bash
 pip install -r requirements-dev.txt
 flake8 .          # style check, settings in setup.cfg
-pytest -q tests   # 43 tests: metrics and threshold, time/dynamics, noise/filtering attacks, demo helpers
+pytest -q tests   # 65 tests: metrics and threshold, shared helpers, compression, time/dynamics, noise/filtering attacks, demo helpers
 ```
 
 CI (`.github/workflows/test.yml`) runs flake8 and pytest on every push to `main` and on every pull request. `.github/workflows/lint.yml` additionally runs `black --check` and `isort --check`. The tests use synthetic signals and do not need audio files or the watermarking models.
@@ -262,11 +293,11 @@ CI (`.github/workflows/test.yml`) runs flake8 and pytest on every push to `main`
 │                     # WavMark extra experiments, common.py (message, SNR, bit accuracy)
 ├── demo/             # Gradio demo: app.py, results_tab.py, benchmark_data.py
 ├── notebooks/        # 01-09: setup and extended audiowmark experiments (Colab)
-├── tests/            # pytest: metrics, attacks, demo
+├── tests/            # pytest: metrics, shared helpers, attacks, demo
 ├── data/             # selected_80.csv and data card (audio is not committed)
 ├── results/          # CSV results, summary/ (comparison tables); described in results/README.md
 ├── plots/            # midterm/ (three-method comparison), final/ (extended experiments)
-├── docs/             # metrics, classical methods review, AudioSeal notes, proposal, poster, slides
+├── docs/             # report/results.md (results section), metrics, classical methods review, AudioSeal notes, proposal, poster, slides
 ├── config/           # default.yaml: dataset, message, threshold, attack parameters
 └── .github/workflows # test.yml (flake8 + pytest), lint.yml (black, isort)
 ```
@@ -276,7 +307,7 @@ CI (`.github/workflows/test.yml`) runs flake8 and pytest on every push to `main`
 - One fixed 16-bit message for all methods (`MESSAGE` in `scripts/common.py`, `a5c3`); the overwrite experiments use a second message `5a3c` (`attacks/combined.py`).
 - Detection criterion: bit accuracy at least 14/16 (see `docs/metrics.md`); a random match has probability 0.21%.
 - The track selection is deterministic (first 10 tracks per genre by `track_id`), so every team member uses the same 80 tracks.
-- Main result files are CSV with the columns `method, attack, params, genre, track_id, detected, snr, bit_acc, detect_prob`. Extended experiments have their own files (`audiowmark_*.csv`, `wavmark_*.csv`) and are deliberately not named `results_*.csv`, so `compare_methods.py` does not treat them as a method.
+- Main result files are CSV with the columns `method, attack, params, genre, track_id, detected, snr, bit_acc, detect_prob`. Extended experiments have their own files (`audiowmark_*.csv`, `wavmark_*.csv`, `audioseal_*.csv`) and are deliberately not named `results_*.csv`, so `compare_methods.py` does not treat them as a method.
 - All audiowmark speed rows come from the current `resample_poly` code (rerun in notebook 02; the numbers did not change).
 - Gaussian noise uses seed 42 in the main run; notebook 06 repeats it with seeds 1-5.
 - Rates and intervals in this README can be recomputed from the CSV files without audio (`scripts/compare_methods.py`, notebook 07).
@@ -288,6 +319,7 @@ CI (`.github/workflows/test.yml`) runs flake8 and pytest on every push to `main`
 | Claude | Review of the repository state, finding leftovers from the project template, rewriting the README and fixing `requirements.txt`, `pyproject.toml`, `scripts/summarize_results.py` | Read the diff; ran `scripts/summarize_results.py` on `results/results_audiowmark.csv` and compared with the tables |
 | Claude | Drafting the audiowmark notebooks, the time and dynamics attack code, the compression runs for audiowmark and the resumable run scripts | Ran everything in Google Colab on all 80 tracks; checked each CSV (rows per track, duplicates, identical SNR per track, control rows); identity attacks must read the message |
 | Claude | Reading the shared pipeline, checking teammates' CSV files for completeness and format | Teammates' files were checked against the shared column format and the expected number of rows per track |
+| Claude | AudioSeal strength option, `scripts/plot_robustness_vs_snr.py`, tests for compression and `scripts/common.py`, the AudioSeal extended runs, a draft of `docs/report/results.md` | One-track smoke run before the 80-track runs; every new CSV checked for 80 tracks and no errors; plot numbers compared with the main table; report numbers recomputed from the CSV files; flake8 and pytest pass |
 | Claude | Updating this README, `results/README.md` and the docs after the extended experiments | Every number recomputed with pandas from the CSV files in `results/` and compared with the output of notebook 07 |
 
 ## Contribution statement

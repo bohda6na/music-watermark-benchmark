@@ -23,6 +23,9 @@ Extra runs:
 | File | What it is | Rows |
 |---|---|---|
 | `results_audiowmark_detect_speed.csv` | audiowmark with `--detect-speed`, speed 0.9x / 1.1x + control | 240 |
+| `audioseal_pitchfine.csv` | AudioSeal, pitch ±0.1 / 0.25 / 0.5 semitones (attack `pitch`) | 480 |
+| `audioseal_combo.csv` | AudioSeal, 4 chains (attack `combo`) + `overwrite` / `overwrite_second` | 480 |
+| `audioseal_strength_s0.25.csv`, `_s0.5.csv`, `_s2.csv` | AudioSeal at watermark scale 0.25 / 0.5 / 2 (method `audioseal@s0.5` etc.), 5 conditions + control | 480 each |
 | [TBD: the 12 new CSV files, one row each: name, method, experiment, rows] | | |
 
 Summaries (generated, do not edit by hand): `summary/comparison.md`, `summary/by_attack.csv`,
@@ -113,6 +116,9 @@ finer pitch steps, embedding strength, combined attacks, overwrite attacks.
 | File | Experiment | Result |
 |---|---|---|
 | [TBD] | [TBD] | [TBD] |
+| `audioseal_pitchfine.csv` | AudioSeal, finer pitch steps, 80 tracks | Message read 0.00-0.01 at every step, detector 0.00 in all 480 cases: 0.1 semitone already removes the mark. |
+| `audioseal_strength_s*.csv` | AudioSeal, watermark scale 0.25 / 0.5 / 2 (1 = main run), 80 tracks | No attack: message read 0.05 / 0.16 / 0.64 / 0.86 at mean SNR 37.5 / 31.5 / 25.5 / 19.5 dB; detector 0.09 / 0.99 / 1.00 / 1.00. No false positives at any scale (0 of 80). |
+| `audioseal_combo.csv` | AudioSeal, combined attacks and overwrite, 80 tracks | Chains give the rate of their harder part (0.64 / 0.33 / 0.21 / 0.00). After overwrite the original message is read in 0 of 80 tracks, the second in 17, the detector fires in all 80. |
 
 ## Limitations
 

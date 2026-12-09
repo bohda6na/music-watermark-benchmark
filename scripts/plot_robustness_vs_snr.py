@@ -3,7 +3,7 @@
 Inputs (only the CSV files, no audio):
 - audiowmark: results/audiowmark_strength.csv (strength 5 / 10 / 15 / 20, notebook 05);
 - AudioSeal, WavMark: results/results_<method>.csv (default strength) and every
-  results/results_<method>_s<strength>.csv written by
+  results/<method>_strength_s<strength>.csv written by
       python -m scripts.run_benchmark --method audioseal --wav-dir data/wav --strength 0.5 \\
           --attacks none mp3 gaussian_noise lowpass \\
           --params - 32kbps snr_db=20 snr_db=10 cutoff=3000
@@ -43,8 +43,8 @@ def load(results: Path = RESULTS) -> pd.DataFrame:
     aw = pd.read_csv(results / "audiowmark_strength.csv").rename(columns={"read": "detected"})
     frames = [aw.assign(method="audiowmark")]
     for method, default in DEFAULT_STRENGTH.items():
-        for path in sorted(results.glob(f"results_{method}*.csv")):
-            m = re.fullmatch(rf"results_{method}(?:_s([\d.]+))?\.csv", path.name)
+        for path in sorted(results.glob(f"*{method}*.csv")):
+            m = re.fullmatch(rf"results_{method}\.csv|{method}_strength_s([\d.]+)\.csv", path.name)
             if m:
                 df = pd.read_csv(path)
                 strength = float(m.group(1)) if m.group(1) else default

@@ -24,14 +24,14 @@ The script appends to the CSV and skips rows that already exist, so it can be re
         --attacks speed --params 0.9x 1.1x --out results/results_audiowmark_detect_speed.csv
     python -m scripts.run_benchmark --method audioseal --wav-dir data/wav --no-negative \\
         --attacks pitch --pitch-fine --params=-0.5st --params=-0.25st --params=-0.1st \\
-        --params +0.1st +0.25st +0.5st --out results/results_audioseal_pitchfine.csv
+        --params +0.1st +0.25st +0.5st --out results/audioseal_pitchfine.csv
     python -m scripts.run_benchmark --method audiowmark --wav-dir data/wav \\
-        --attacks combo --combined --overwrite --out results/results_audiowmark_combo.csv
+        --attacks combo --combined --overwrite --out results/audiowmark_combo.csv
     python -m scripts.run_benchmark --method audiowmark --wav-dir data/wav --strength 15 \\
-        --attacks none mp3 gaussian_noise pitch --out results/results_audiowmark_s15.csv
+        --attacks none mp3 gaussian_noise pitch --out results/audiowmark_strength_s15.csv
     python -m scripts.run_benchmark --method audioseal --wav-dir data/wav --strength 0.5  # @s0.5
 
-Default output: results/results_<method>[_s<strength>].csv.
+Default output: results/results_<method>.csv, with --strength results/<method>_strength_s<N>.csv.
 """
 
 from __future__ import annotations
@@ -78,8 +78,10 @@ def make_row(method, attack, params, genre, tid, snr, prob, bits, message) -> di
 
 
 def default_out(method: str, strength: float | None) -> Path:
-    suffix = "" if strength is None else f"_s{strength:g}"
-    return Path(f"results/results_{method}{suffix}.csv")
+    # strength runs are not results_*.csv, so compare_methods does not mix them into the method
+    if strength is None:
+        return Path(f"results/results_{method}.csv")
+    return Path(f"results/{method}_strength_s{strength:g}.csv")
 
 
 def main(argv: list[str] | None = None) -> None:
