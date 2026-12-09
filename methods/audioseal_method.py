@@ -8,6 +8,9 @@ internally (the `sample_rate` argument is ignored with a warning), so we do it h
 
 Adding the upsampled watermark to the original 44.1 kHz signal keeps everything above
 8 kHz untouched, so the track itself is not downsampled.
+
+`strength` scales the watermark before it is added (AudioSeal's `alpha`, default 1.0):
+x + strength * watermark. Lower strength = higher SNR, weaker mark.
 """
 
 from __future__ import annotations
@@ -25,7 +28,10 @@ MODEL_SR = 16000
 class AudioSealWatermarker:
     name = "audioseal"
 
-    def __init__(self, device: str | None = None):
+    def __init__(self, device: str | None = None, strength: float = 1.0):
+        if strength <= 0:
+            raise ValueError("strength must be positive")
+        self.strength = float(strength)
         # AudioSeal 0.2 wraps its layers in torch.compile, which needs a C++ compiler
         # (fails on Windows without MSVC) and gives no real speed-up for a few dozen tracks.
         # The flag is read when audioseal is imported, so set it before the import.
@@ -49,7 +55,7 @@ class AudioSealWatermarker:
         wm16 = self.generator.get_watermark(self._tensor(x16), message=msg)
         wm = resample(wm16.squeeze().cpu().numpy(), MODEL_SR, sr)
         wm = np.pad(wm, (0, max(0, len(x) - len(wm))))[: len(x)]
-        return (x + wm).astype(np.float32)
+        return (x + self.strength * wm).astype(np.float32)
 
     @torch.no_grad()
     def detect(self, y: np.ndarray, sr: int = SR) -> tuple[float, np.ndarray]:
