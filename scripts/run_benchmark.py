@@ -22,12 +22,14 @@ The script appends to the CSV and skips rows that already exist, so it can be re
     python -m scripts.run_benchmark --method wavmark --wav-dir data/wav --limit 2   # quick test
     python -m scripts.run_benchmark --method audiowmark --wav-dir data/wav --detect-speed \\
         --attacks speed --params 0.9x 1.1x --out results/results_audiowmark_detect_speed.csv
-    python -m scripts.run_benchmark --method audiowmark --wav-dir data/wav \\
-        --attacks pitch --pitch-fine --out results/results_audiowmark_pitchfine.csv
+    python -m scripts.run_benchmark --method audioseal --wav-dir data/wav --no-negative \\
+        --attacks pitch --pitch-fine --params=-0.5st --params=-0.25st --params=-0.1st \\
+        --params +0.1st +0.25st +0.5st --out results/results_audioseal_pitchfine.csv
     python -m scripts.run_benchmark --method audiowmark --wav-dir data/wav \\
         --attacks combo --combined --overwrite --out results/results_audiowmark_combo.csv
     python -m scripts.run_benchmark --method audiowmark --wav-dir data/wav --strength 15 \\
         --attacks none mp3 gaussian_noise pitch --out results/results_audiowmark_s15.csv
+    python -m scripts.run_benchmark --method audioseal --wav-dir data/wav --strength 0.5  # @s0.5
 
 Default output: results/results_<method>[_s<strength>].csv.
 """
@@ -95,7 +97,10 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--strength", type=float, help="embedding strength of the method")
     p.add_argument("--detect-speed", action="store_true", help="audiowmark --detect-speed")
     p.add_argument("--attacks", nargs="*", help="run only these attack names (e.g. speed)")
-    p.add_argument("--params", nargs="*", help="run only these params (e.g. 0.9x 1.1x)")
+    # extend: params starting with "-" need the --params=-0.5st form, which can be repeated
+    p.add_argument(
+        "--params", nargs="*", action="extend", help="run only these params (e.g. 0.9x 1.1x)"
+    )
     p.add_argument(
         "--no-negative", action="store_true", help="skip the 'unwatermarked' control row"
     )

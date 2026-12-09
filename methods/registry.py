@@ -5,8 +5,8 @@
     xw = m.embed(x, message)
     prob, bits = m.detect(xw)
 
-`strength` currently maps to audiowmark's --strength option. AudioSeal and WavMark
-are loaded with their own defaults until their wrappers implement a strength argument.
+`strength` is audiowmark's --strength option (default 10); for AudioSeal and WavMark it
+scales the watermark residual (default 1.0). The label gets a suffix, e.g. audioseal@s0.5.
 """
 
 from __future__ import annotations
@@ -64,21 +64,12 @@ def load_method(
     if detect_speed and name != "audiowmark":
         raise ValueError("--detect-speed works only with --method audiowmark")
 
-    # At the moment only audiowmark exposes a configurable embedding strength.
-    # Neural wrappers are instantiated with their defaults, so unfinished work
-    # by the AudioSeal/WavMark contributors does not block the other methods.
-    if strength is not None and name != "audiowmark":
-        raise ValueError(
-            f"Custom strength is currently supported only for audiowmark, not {name}. "
-            "Run this method with its default settings."
-        )
-
-    suffix = strength_suffix(strength) if name == "audiowmark" else ""
+    suffix = strength_suffix(strength)
 
     if name == "audioseal":
         from methods.audioseal_method import AudioSealWatermarker
 
-        m = _build(AudioSealWatermarker, None, device)
+        m = _build(AudioSealWatermarker, strength, device)
         return Method(f"audioseal{suffix}", m.embed, m.detect, m.device)
 
     if name == "audiowmark":
@@ -91,5 +82,5 @@ def load_method(
 
     from methods.wavmark_method import WavMarkWatermarker
 
-    m = _build(WavMarkWatermarker, None, device)
+    m = _build(WavMarkWatermarker, strength, device)
     return Method(f"wavmark{suffix}", m.embed, lambda y: (None, m.detect(y)), m.device)
