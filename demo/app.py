@@ -103,16 +103,27 @@ def on_upload(path: str | None):
     return x, None, None, "none", None, info
 
 
-def on_embed(method: str, strength, message: str, x: np.ndarray | None):
+def on_embed(method: str, strength, message: str, x: np.ndarray | None, wavmark_strength):
     if x is None:
         raise gr.Error("Upload a track first.")
     model = get_method(method, strength)
-    y = model.embed(x, parse_message(message))
+    # Use exactly the same residual scaling as scripts/run_wavmark_strength.py.
+    y_default = model.embed(x, parse_message(message))
+    if method == "wavmark":
+        scale = float(wavmark_strength)
+        if scale not in (0.5, 1.0, 1.5):
+            raise gr.Error("WavMark strength must be 0.5, 1.0 or 1.5.")
+        x64 = np.asarray(x, dtype=np.float64)
+        residual = np.asarray(y_default, dtype=np.float64) - x64
+        y = np.clip(x64 + scale * residual, -1.0, 1.0).astype(np.float32)
+    else:
+        y = y_default
     snr = snr_db(x, y)
     info = f"**{method}**: SNR original vs watermarked = **{snr:.1f} dB**"
-    if method != "audiowmark" and strength not in (None, ""):
-        info += "\n\n*Custom strength is only available for audiowmark; "
-        info += "this method uses its own default settings.*"
+    if method == "wavmark":
+        info += f"\n\nWavMark residual strength scale: **{scale:.1f}x** (1.0 = default)."
+    elif method != "audiowmark" and strength not in (None, ""):
+        info += "\n\n*Custom strength is not available for this method.*"
     return y, y, play(y), info, "none", snr
 
 
@@ -180,11 +191,28 @@ def on_detect(method, strength, detect_speed, message, z, attack_name, snr, hist
     return "\n".join(lines), history, results_tab.history_df(history)
 
 
+def on_detect_with_status(*args):
+    """Show feedback immediately; run the existing detection without altering it."""
+    yield (
+        "⏳ **Detecting watermark…** WavMark can take several minutes on CPU. "
+        "Keep this tab open.",
+        gr.skip(), gr.skip(), gr.skip(),
+    )
+    try:
+        result = on_detect(*args)
+    except Exception:
+        yield ("❌ **Detection failed.** Check the terminal for details.",
+               gr.skip(), gr.skip(), gr.skip())
+        raise
+    yield ("✅ **Detection completed.**", *result)
+
+
 with gr.Blocks(title="Music Watermark Benchmark") as demo:
     gr.Markdown("# Music Watermark Benchmark: demo")
     gr.Markdown(
-        "*Embedding strength is currently configurable only for audiowmark. "
-        "AudioSeal and WavMark use their own default settings.*"
+        "*Embedding strength: audiowmark has its own strength setting; "
+        "WavMark supports residual scaling (0.5x, 1.0x, 1.5x). "
+        "AudioSeal uses its default settings.*"
     )
     x_state, y_state, z_state = gr.State(), gr.State(), gr.State()
     attack_state, snr_state = gr.State("none"), gr.State()
@@ -197,7 +225,21 @@ with gr.Blocks(title="Music Watermark Benchmark") as demo:
             label="audiowmark embedding strength (default = 10)",
             precision=None,
         )
+        wavmark_strength = gr.Dropdown(
+            choices=[0.5, 1.0, 1.5], value=1.0,
+            label="WavMark embedding strength (residual scale)",
+            info="0.5 = weaker, 1.0 = default, 1.5 = stronger. Re-embed after changing.",
+            visible=False,
+        )
         detect_speed = gr.Checkbox(False, label="audiowmark --detect-speed")
+    method.change(
+        lambda selected: (
+            gr.update(visible=selected == "wavmark"),
+            gr.update(visible=selected == "audiowmark"),
+            gr.update(visible=selected == "audiowmark"),
+        ),
+        inputs=method, outputs=[wavmark_strength, strength, detect_speed],
+    )
     with gr.Tab("1. Upload"):
         upload = gr.Audio(type="filepath", label=f"Track (first {MAX_SECONDS} s are used)")
         upload_info = gr.Markdown()
@@ -214,6 +256,7 @@ with gr.Blocks(title="Music Watermark Benchmark") as demo:
 
     with gr.Tab("4. Detect"):
         detect_btn = gr.Button("Detect", variant="primary")
+        detect_progress = gr.Markdown()
         detect_info = gr.Markdown()
 
     with gr.Tab("5. Results"):
@@ -226,16 +269,16 @@ with gr.Blocks(title="Music Watermark Benchmark") as demo:
     )
     embed_btn.click(
         on_embed,
-        [method, strength, message, x_state],
+        [method, strength, message, x_state, wavmark_strength],
         [y_state, z_state, wm_audio, embed_info, attack, snr_state],
     ).then(lambda: "none", None, attack_state)
     attack_btn.click(on_attack, [attack, y_state], [z_state, attacked_audio, attack_state])
     detect_btn.click(
-        on_detect,
+        on_detect_with_status,
         [method, strength, detect_speed, message, z_state, attack_state, snr_state, history_state],
-        [detect_info, history_state, history_table],
+        [detect_progress, detect_info, history_state, history_table],
     )
 
 
 if __name__ == "__main__":
-    demo.launch(theme=THEME, css=CSS, js=FORCE_LIGHT, show_error=True)
+    demo.queue().launch(theme=THEME, css=CSS, js=FORCE_LIGHT, show_error=True)
