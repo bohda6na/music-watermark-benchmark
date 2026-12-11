@@ -85,7 +85,7 @@ All three methods are run on the same 80 tracks and the same 34 conditions. Mess
 
 ## Results: extended experiments
 
-audiowmark experiments are in notebooks 02-09, WavMark experiments in `scripts/run_wavmark_strength.py` and `scripts/run_wavmark_extra_attacks.py`, AudioSeal experiments in `scripts/run_benchmark.py` (`--strength`, `--pitch-fine`, `--combined`, `--overwrite`; files `results/audioseal_*.csv`). Results section of the report with all tables: [`docs/report/results.md`](docs/report/results.md). All on the same 80 tracks unless stated otherwise. Intervals are 95% Wilson intervals.
+audiowmark experiments are in notebooks 02-09, WavMark experiments in `scripts/run_wavmark_strength.py` and `scripts/run_wavmark_extra_attacks.py`, AudioSeal experiments and the WavMark strength runs under attacks in `scripts/run_benchmark.py` (`--strength`, `--pitch-fine`, `--combined`, `--overwrite`; files `results/audioseal_*.csv`). Results section of the report with all tables: [`docs/report/results.md`](docs/report/results.md). All on the same 80 tracks unless stated otherwise. Intervals are 95% Wilson intervals.
 
 ### Robustness at equal audio quality (strength sweep)
 
@@ -115,10 +115,21 @@ AudioSeal: the watermark is scaled by 0.25 / 0.5 / 1 (default) / 2 before it is 
 - At about 31 dB audiowmark (strength 10) reads the message with no attack in 1.00 of tracks, AudioSeal (scale 0.5) in 0.16. Even at 19.5 dB, about 6 dB stronger than audiowmark's strongest setting, AudioSeal reads it in 0.86.
 - AudioSeal's detector needs much less than its message: with no attack it finds the mark in 0.09 / 0.99 / 1.00 / 1.00 of tracks at scale 0.25 / 0.5 / 1 / 2, under noise 10 dB in 0.00 / 0.73 / 0.96 / 0.96.
 
+WavMark: the residual is scaled by 0.5 / 1 (default) / 2 (`results/wavmark_strength_s*.csv`, method `wavmark@s0.5` etc., same `run_benchmark.py` path as the main run; scale 1 is the main run). Message read:
+
+| Scale | Mean embedding SNR (dB) | none | low-pass 3 kHz | MP3 32 kbps | noise 20 dB | noise 10 dB |
+|---|---|---|---|---|---|---|
+| 0.5 | 43.3 | 0.91 [0.83-0.96] | 0.53 [0.42-0.63] | 0.10 [0.05-0.19] | 0.05 [0.02-0.12] | 0.00 [0.00-0.05] |
+| 1 (default) | 37.3 | 0.95 [0.88-0.98] | 0.85 [0.76-0.91] | 0.44 [0.33-0.55] | 0.78 [0.67-0.85] | 0.01 [0.00-0.07] |
+| 2 | 31.3 | 0.95 [0.88-0.98] | 0.90 [0.81-0.95] | 0.54 [0.43-0.64] | 0.84 [0.74-0.90] | 0.03 [0.01-0.09] |
+
+- With no attack WavMark barely depends on strength (0.91-0.95); a stronger mark helps against low-pass, MP3 and 20 dB noise, but not against 10 dB noise (0.03 even at 31.3 dB).
+- At about 31 dB audiowmark (strength 10) is ahead of WavMark (scale 2) under MP3 32 kbps (1.00 vs 0.54) and noise 10 dB (0.80 vs 0.03). No false positives at any scale (0 of 80).
+
 ![Robustness vs embedding SNR, three methods](plots/final/robustness_vs_snr.png)
 
-All three methods on one plot (`python -m scripts.plot_robustness_vs_snr`, table `results/summary/robustness_vs_snr.csv`). WavMark was run under attacks only at its default strength, so it is one point per panel.
-- WavMark residual scaling 0.5 / 1.0 / 1.5 (no attack only, `results/wavmark_strength_sweep.csv`): message read 0.85 / 0.93 / 0.93 at mean SNR 35.4 / 32.5 / 30.5 dB. This script uses its own processing path (its SNR at scale 1.0 is 32.5 dB vs 37.3 dB in the main run), so compare these numbers only with each other.
+All three methods on one plot (`python -m scripts.plot_robustness_vs_snr`, table `results/summary/robustness_vs_snr.csv`), one point per strength.
+- Older WavMark residual scaling 0.5 / 1.0 / 1.5 (no attack only, `results/wavmark_strength_sweep.csv`): message read 0.85 / 0.93 / 0.93 at mean SNR 35.4 / 32.5 / 30.5 dB. This script uses its own processing path (its SNR at scale 1.0 is 32.5 dB vs 37.3 dB in the main run), so compare these numbers only with each other.
 
 ### Fine pitch shift and tolerance
 
@@ -189,7 +200,7 @@ The main run uses one noise seed (42). Notebook 06 repeats noise at 20 and 10 dB
 ## Limitations
 
 - 80 tracks (10 per genre, the first by `track_id`, not random), 30-s clips, source files already mp3 decoded to WAV. Genre-level conclusions are preliminary.
-- One message; the main tables use each method's default strength, so the methods are not at equal audio quality. The strength sweeps cover audiowmark and AudioSeal on 5 conditions; WavMark only without attacks (under attacks it would take about 9 h on a laptop GPU).
+- One message; the main tables use each method's default strength, so the methods are not at equal audio quality. The strength sweeps cover all three methods on the same 5 conditions, with 3-4 strengths per method.
 - SNR measures how much the signal changed, not how audible the change is. We ran no listening tests.
 - Some extended audiowmark experiments use fewer tracks: identity and speed/stretch tolerance 10 tracks, `--detect-speed` tolerance 5 tracks.
 - EnCodec was run with one model (24 kHz); no other neural codec was tested.

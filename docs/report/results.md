@@ -50,7 +50,8 @@ Files: `results/audiowmark_tolerance.csv`, `results/wavmark_extra_attacks.csv`,
 
 Each method runs at its own default strength, and the defaults give different embedding SNR
 (25.5 to 37.3 dB). To compare at equal quality we varied the strength:
-audiowmark `--strength` 5 / 10 / 15 / 20, AudioSeal watermark scale 0.25 / 0.5 / 1 / 2.
+audiowmark `--strength` 5 / 10 / 15 / 20, AudioSeal watermark scale 0.25 / 0.5 / 1 / 2,
+WavMark residual scale 0.5 / 1 / 2.
 In the CSV files the method name carries the strength, e.g. `audioseal@s0.5`.
 
 ![Robustness vs embedding SNR](../../plots/final/robustness_vs_snr.png)
@@ -84,9 +85,12 @@ Message read, audiowmark (`results/audiowmark_strength.csv`):
   0.16. Below that (scale 0.25, 37.5 dB) the detector fails too (0.09).
 - At about 37 dB WavMark (default, 0.95 with no attack) is close to audiowmark at strength 5
   (0.96), but under MP3 32 kbps (0.44 vs 0.54) and noise 10 dB (0.01 vs 0.19) it is weaker.
-  WavMark was run under attacks only at its default strength, so it is a single point on
-  the plot. A strength sweep without attacks (`results/wavmark_strength_sweep.csv`, scales
-  0.5 / 1 / 1.5) reads the message in 0.85 / 0.93 / 0.93 of tracks.
+- WavMark at scale 0.5 / 1 / 2 (`results/wavmark_strength_s*.csv`, mean SNR 43.3 / 37.3 /
+  31.3 dB) reads the message with no attack in 0.91 / 0.95 / 0.95 of tracks, under low-pass
+  in 0.53 / 0.85 / 0.90, MP3 32 kbps 0.10 / 0.44 / 0.54, noise 20 dB 0.05 / 0.78 / 0.84 and
+  noise 10 dB 0.00 / 0.01 / 0.03. A stronger mark helps against everything except 10 dB
+  noise. At about 31 dB audiowmark (strength 10) is still ahead under MP3 (1.00 vs 0.54) and
+  noise 10 dB (0.80 vs 0.03). No false positives at any scale.
 - Raising the strength helps every method against noise, but it does not help against time
   or pitch changes: those attacks were not part of the sweep because every method was at
   0.00 there at default strength (sections 1 and 2).
@@ -139,8 +143,8 @@ Files: `results/audiowmark_overwrite.csv`, `results/wavmark_extra_attacks.csv`,
   already MP3, decoded to WAV.
 - SNR is not perceived quality, and there were no listening tests. "Equal SNR" in section 3
   means equal signal change, not equally audible.
-- The WavMark extra attacks (pitch steps, chains, overwrite) and strength sweep were run with
-  a separate script on 30-second clips decoded from the FMA MP3 files, not through
+- The WavMark extra attacks (pitch steps, chains, overwrite) and the no-attack strength
+  sweep (`wavmark_strength_sweep.csv`) were run with a separate script on 30-second clips decoded from the FMA MP3 files, not through
   `run_benchmark.py`. Its no-attack result (0.93 at scale 1) differs from the main run (0.95),
   so small differences between the WavMark rows here and the main table should not be
   interpreted.
