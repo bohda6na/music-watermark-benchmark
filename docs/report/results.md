@@ -51,7 +51,7 @@ Files: `results/audiowmark_tolerance.csv`, `results/wavmark_extra_attacks.csv`,
 Each method runs at its own default strength, and the defaults give different embedding SNR
 (25.5 to 37.3 dB). To compare at equal quality we varied the strength:
 audiowmark `--strength` 5 / 10 / 15 / 20, AudioSeal watermark scale 0.25 / 0.5 / 1 / 2,
-WavMark residual scale 0.5 / 1 / 2.
+WavMark residual scale 0.5 / 1 / 2 / 4.
 In the CSV files the method name carries the strength, e.g. `audioseal@s0.5`.
 
 ![Robustness vs embedding SNR](../../plots/final/robustness_vs_snr.png)
@@ -91,7 +91,13 @@ Message read, audiowmark (`results/audiowmark_strength.csv`):
   noise 10 dB 0.00 / 0.01 / 0.03. A stronger mark helps against everything except 10 dB
   noise. At about 31 dB audiowmark (strength 10) is still ahead under MP3 (1.00 vs 0.54) and
   noise 10 dB (0.80 vs 0.03). No false positives at any scale.
-- Raising the strength helps every method against noise, but it does not help against time
+- WavMark at scale 4 (25.3 dB) is worse than at scale 2 in every condition: no attack 0.74,
+  low-pass 0.66, MP3 0.26, noise 20 dB 0.29, noise 10 dB 0.03. With no attack the decoder
+  finds no mark in 16 of 80 tracks (3 at scale 2). A likely reason is that the 4x residual
+  is outside the decoder's training distribution; we did not test this directly. At about
+  25 dB audiowmark (strength 20) is ahead of both AudioSeal (scale 1) and WavMark (scale 4)
+  in every condition.
+- Raising the strength helps audiowmark and AudioSeal against noise (WavMark only up to scale 2), but it does not help against time
   or pitch changes: those attacks were not part of the sweep because every method was at
   0.00 there at default strength (sections 1 and 2).
 

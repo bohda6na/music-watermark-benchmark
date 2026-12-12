@@ -54,3 +54,8 @@ wavmark,2.0,gaussian_noise,snr_db=20,0.838,80,31.3
 wavmark,2.0,lowpass,cutoff=3000,0.9,80,31.3
 wavmark,2.0,mp3,32kbps,0.538,80,31.3
 wavmark,2.0,none,-,0.95,80,31.3
+wavmark,4.0,gaussian_noise,snr_db=10,0.025,80,25.279
+wavmark,4.0,gaussian_noise,snr_db=20,0.288,80,25.279
+wavmark,4.0,lowpass,cutoff=3000,0.662,80,25.279
+wavmark,4.0,mp3,32kbps,0.262,80,25.279
+wavmark,4.0,none,-,0.738,80,25.279

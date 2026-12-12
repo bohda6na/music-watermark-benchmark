@@ -26,7 +26,7 @@ Extra runs:
 | `audioseal_pitchfine.csv` | AudioSeal, pitch ±0.1 / 0.25 / 0.5 semitones (attack `pitch`) | 480 |
 | `audioseal_combo.csv` | AudioSeal, 4 chains (attack `combo`) + `overwrite` / `overwrite_second` | 480 |
 | `audioseal_strength_s0.25.csv`, `_s0.5.csv`, `_s2.csv` | AudioSeal at watermark scale 0.25 / 0.5 / 2 (method `audioseal@s0.5` etc.), 5 conditions + control | 480 each |
-| `wavmark_strength_s0.5.csv`, `_s2.csv` | WavMark at residual scale 0.5 / 2 (method `wavmark@s0.5` etc.), 5 conditions + control | 480 each |
+| `wavmark_strength_s0.5.csv`, `_s2.csv`, `_s4.csv` | WavMark at residual scale 0.5 / 2 / 4 (method `wavmark@s0.5` etc.), 5 conditions + control | 480 each |
 | [TBD: the 12 new CSV files, one row each: name, method, experiment, rows] | | |
 
 Summaries (generated, do not edit by hand): `summary/comparison.md`, `summary/by_attack.csv`,
@@ -119,7 +119,7 @@ finer pitch steps, embedding strength, combined attacks, overwrite attacks.
 | [TBD] | [TBD] | [TBD] |
 | `audioseal_pitchfine.csv` | AudioSeal, finer pitch steps, 80 tracks | Message read 0.00-0.01 at every step, detector 0.00 in all 480 cases: 0.1 semitone already removes the mark. |
 | `audioseal_strength_s*.csv` | AudioSeal, watermark scale 0.25 / 0.5 / 2 (1 = main run), 80 tracks | No attack: message read 0.05 / 0.16 / 0.64 / 0.86 at mean SNR 37.5 / 31.5 / 25.5 / 19.5 dB; detector 0.09 / 0.99 / 1.00 / 1.00. No false positives at any scale (0 of 80). |
-| `wavmark_strength_s*.csv` | WavMark, residual scale 0.5 / 2 (1 = main run), 80 tracks | No attack: message read 0.91 / 0.95 / 0.95 at mean SNR 43.3 / 37.3 / 31.3 dB; MP3 32 kbps 0.10 / 0.44 / 0.54; noise 10 dB 0.00 / 0.01 / 0.03. No false positives at any scale. |
+| `wavmark_strength_s*.csv` | WavMark, residual scale 0.5 / 2 / 4 (1 = main run), 80 tracks | No attack: message read 0.91 / 0.95 / 0.95 / 0.74 at mean SNR 43.3 / 37.3 / 31.3 / 25.3 dB; MP3 32 kbps 0.10 / 0.44 / 0.54 / 0.26; noise 10 dB 0.00 / 0.01 / 0.03 / 0.03. Scale 4 is worse than 2 everywhere (decoder finds no mark in 16 of 80 tracks). No false positives at any scale. |
 | `audioseal_combo.csv` | AudioSeal, combined attacks and overwrite, 80 tracks | Chains give the rate of their harder part (0.64 / 0.33 / 0.21 / 0.00). After overwrite the original message is read in 0 of 80 tracks, the second in 17, the detector fires in all 80. |
 
 ## Limitations
